@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<title>Offers & Promotions | TTS College Dashboard</title>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="TTS College Dashboard - Exclusive Offers & Promotions">
+	<link rel="shortcut icon" href="favicon.ico">
+	<script defer src="assets/plugins/fontawesome/js/all.min.js"></script>
+	<link id="theme-style" rel="stylesheet" href="assets/css/portal.css">
+	<link rel="stylesheet" href="assets/css/custom.css">
+	<style>
+		/* ── Offers page custom styles ── */
+		:root {
+			--offers-purple: #6c5ce7;
+			--offers-blue: #0984e3;
+			--offers-teal: #00b894;
+			--offers-amber: #f39c12;
+			--offers-rose: #d63031;
+			--card-radius: 14px;
+		}
+
+		/* Hero Banner */
+		.offers-hero {
+			background: linear-gradient(135deg, #1a1f36 0%, #2d3561 50%, #1a1f36 100%);
+			border-radius: var(--card-radius);
+			padding: 2rem 2.5rem;
+			color: #fff;
+			position: relative;
+			overflow: hidden;
+			margin-bottom: 1.75rem;
+		}
+
+		.offers-hero::before {
+			content: "";
+			position: absolute;
+			top: -60px;
+			right: -60px;
+			width: 260px;
+			height: 260px;
+			border-radius: 50%;
+			background: rgba(108, 92, 231, 0.18);
+		}
+
+		.offers-hero::after {
+			content: "";
+			position: absolute;
+			bottom: -80px;
+			left: 30%;
+			width: 200px;
+			height: 200px;
+			border-radius: 50%;
+			background: rgba(0, 184, 148, 0.12);
+		}
+
+		.offers-hero-title {
+			font-size: 1.6rem;
+			font-weight: 700;
+			margin-bottom: .35rem;
+		}
+
+		.offers-hero-sub {
+			font-size: .93rem;
+			opacity: .78;
+		}
+
+		.hero-countdown {
+			display: flex;
+			gap: .75rem;
+			margin-top: 1.25rem;
+			flex-wrap: wrap;
+		}
+
+		.cdown-unit {
+			background: rgba(255, 255, 255, 0.1);
+			border: 1px solid rgba(255, 255, 255, 0.15);
+			border-radius: 8px;
+			padding: .45rem .85rem;
+			text-align: center;
+			min-width: 58px;
+			backdrop-filter: blur(4px);
+		}
+
+		.cdown-val {
+			font-size: 1.5rem;
+			font-weight: 700;
+			line-height: 1;
+			display: block;
+		}
+
+		.cdown-lbl {
+			font-size: .65rem;
+			opacity: .65;
+			text-transform: uppercase;
+			letter-spacing: .06em;
+		}
+
+		/* Tab Nav */
+		.offers-tabs {
+			border-bottom: 2px solid #e7eaf0;
+			margin-bottom: 1.75rem;
+		}
+
+		.offers-tabs .nav-link {
+			color: #6c757d;
+			font-weight: 500;
+			font-size: .88rem;
+			border: none;
+			padding: .65rem 1.25rem;
+			border-bottom: 2px solid transparent;
+			margin-bottom: -2px;
+			border-radius: 0;
+			background: none;
+			transition: all .2s;
+		}
+
+		.offers-tabs .nav-link:hover {
+			color: var(--offers-purple);
+		}
+
+		.offers-tabs .nav-link.active {
+			color: var(--offers-purple);
+			border-bottom-color: var(--offers-purple);
+			font-weight: 600;
+		}
+
+		.offers-tabs .tab-count {
+			display: inline-block;
+			background: #f0effe;
+			color: var(--offers-purple);
+			border-radius: 20px;
+			padding: .05rem .45rem;
+			font-size: .72rem;
+			font-weight: 700;
+			margin-left: .35rem;
+		}
+
+		/* Offer Badge */
+		.offer-badge {
+			display: inline-flex;
+			align-items: center;
+			gap: .3rem;
+			font-size: .7rem;
+			font-weight: 700;
+			border-radius: 20px;
+			padding: .2rem .65rem;
+			text-transform: uppercase;
+			letter-spacing: .05em;
+		}
+
+		.badge-featured {
+			background: #fff8e6;
+			color: #b8860b;
+			border: 1px solid #f5d87e;
+		}
+
+		.badge-trending {
+			background: #f0effe;
+			color: #6c5ce7;
+			border: 1px solid #c4b5fd;
+		}
+
+		.badge-limited {
+			background: #fff0f0;
+			color: #d63031;
+			border: 1px solid #ffb3b3;
+		}
+
+		.badge-new {
+			background: #e8f5e9;
+			color: #2e7d32;
+			border: 1px solid #a5d6a7;
+		}
+
+		.badge-bestvalue {
+			background: #e3f2fd;
+			color: #1565c0;
+			border: 1px solid #90caf9;
+		}
+
+		/* Offer Card */
+		.offer-card {
+			background: #fff;
+			border-radius: var(--card-radius);
+			box-shadow: 0 2px 16px rgba(26, 31, 54, 0.08);
+			border: 1px solid #eef0f6;
+			overflow: hidden;
+			display: flex;
+			flex-direction: column;
+			transition: transform .22s ease, box-shadow .22s ease;
+		}
+
+		.offer-card:hover {
+			box-shadow: 0 8px 32px rgba(108, 92, 231, 0.13);
+		}
+
+		.offer-card-accent {
+			height: 4px;
+			width: 100%;
+		}
+
+		.offer-card-body {
+			padding: 1.35rem 1.5rem;
+			flex: 1;
+		}
+
+		.offer-card-footer {
+			padding: .9rem 1.5rem;
+			background: #f8f9fc;
+			border-top: 1px solid #eef0f6;
+		}
+
+		.course-icon {
+			width: 44px;
+			height: 44px;
+			border-radius: 10px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 1.2rem;
+			margin-bottom: .85rem;
+		}
+
+		.offer-course-name {
+			font-size: 1rem;
+			font-weight: 700;
+			color: #1a1f36;
+			margin-bottom: .2rem;
+		}
+
+		.offer-course-meta {
+			font-size: .78rem;
+			color: #6c757d;
+			margin-bottom: 1rem;
+		}
+
+		.price-original {
+			font-size: .85rem;
+			color: #adb5bd;
+			text-decoration: line-through;
+		}
+
+		.price-discounted {
+			font-size: 1.55rem;
+			font-weight: 700;
+			color: #1a1f36;
+			line-height: 1.1;
+		}
+
+		.price-savings {
+			display: inline-block;
+			background: #e8f5e9;
+			color: #2e7d32;
+			border-radius: 6px;
+			font-size: .75rem;
+			font-weight: 600;
+			padding: .15rem .55rem;
+			margin-top: .25rem;
+		}
+
+		.offer-features {
+			list-style: none;
+			padding: 0;
+			margin: 1rem 0 0;
+		}
+
+		.offer-features li {
+			font-size: .8rem;
+			color: #495057;
+			display: flex;
+			align-items: center;
+			gap: .5rem;
+			padding: .22rem 0;
+		}
+
+		.offer-features li i {
+			color: var(--offers-teal);
+			font-size: .75rem;
+		}
+
+		.validity-chip {
+			display: inline-flex;
+			align-items: center;
+			gap: .3rem;
+			font-size: .73rem;
+			color: #6c757d;
+			margin-top: .85rem;
+		}
+
+		.validity-chip i {
+			color: var(--offers-amber);
+		}
+
+		/* Progress bar for referral cards */
+		.ref-progress-wrap {
+			margin: .75rem 0;
+		}
+
+		.ref-progress-label {
+			display: flex;
+			justify-content: space-between;
+			font-size: .75rem;
+			color: #6c757d;
+			margin-bottom: .3rem;
+		}
+
+		.ref-progress-bar {
+			height: 8px;
+			border-radius: 99px;
+			background: #e9ecef;
+			overflow: hidden;
+		}
+
+		.ref-progress-fill {
+			height: 100%;
+			border-radius: 99px;
+			background: linear-gradient(90deg, var(--offers-purple), #a678f5);
+			transition: width .6s ease;
+		}
+
+		/* Placement Card */
+		.placement-feature-row {
+			display: flex;
+			align-items: flex-start;
+			gap: .85rem;
+			padding: .85rem .75rem;
+			border-radius: 10px;
+			background: #f8f9fc;
+			border: 1px solid #eef0f6;
+			margin-bottom: .75rem;
+			transition: background .2s;
+		}
+
+		.placement-feature-row:hover {
+			background: #f0effe;
+		}
+
+		.placement-icon {
+			width: 40px;
+			height: 40px;
+			min-width: 40px;
+			border-radius: 10px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 1rem;
+		}
+
+		.placement-title {
+			font-size: .88rem;
+			font-weight: 600;
+			color: #1a1f36;
+			margin-bottom: .12rem;
+		}
+
+		.placement-desc {
+			font-size: .77rem;
+			color: #6c757d;
+		}
+
+		/* Stats ribbon */
+		.stats-ribbon {
+			background: #fff;
+			border-radius: var(--card-radius);
+			box-shadow: 0 2px 12px rgba(26, 31, 54, 0.07);
+			border: 1px solid #eef0f6;
+			margin-bottom: 1.75rem;
+		}
+
+		.stats-ribbon .stat-item {
+			padding: 1rem 1.5rem;
+			border-right: 1px solid #eef0f6;
+		}
+
+		.stats-ribbon .stat-item:last-child {
+			border-right: none;
+		}
+
+		.stat-val {
+			font-size: 1.45rem;
+			font-weight: 700;
+			color: #1a1f36;
+		}
+
+		.stat-lbl {
+			font-size: .75rem;
+			color: #6c757d;
+			margin-top: .1rem;
+		}
+
+		/* CTA Button */
+		.btn-offer-primary {
+			background: linear-gradient(135deg, var(--offers-purple), #a678f5);
+			color: #fff;
+			border: none;
+			border-radius: 8px;
+			padding: .55rem 1.25rem;
+			font-size: .84rem;
+			font-weight: 600;
+			width: 100%;
+			transition: opacity .2s, transform .15s;
+		}
+
+		.btn-offer-primary:hover {
+			opacity: .9;
+			color: #fff;
+		}
+
+		.btn-offer-outline {
+			background: transparent;
+			border: 1.5px solid var(--offers-purple);
+			color: var(--offers-purple);
+			border-radius: 8px;
+			padding: .55rem 1.25rem;
+			font-size: .84rem;
+			font-weight: 600;
+			width: 100%;
+			transition: all .2s;
+		}
+
+		.btn-offer-outline:hover {
+			background: var(--offers-purple);
+			color: #fff;
+		}
+
+		.section-heading {
+			font-size: 1rem;
+			font-weight: 700;
+			color: #1a1f36;
+			margin-bottom: 1.25rem;
+			display: flex;
+			align-items: center;
+			gap: .5rem;
+		}
+
+		.section-heading i {
+			color: var(--offers-purple);
+		}
+	</style>
+</head>
+
+<body class="app">
+	<header class="app-header fixed-top">
+		<div class="app-header-inner">
+			<div class="container-fluid py-2">
+				<div class="app-header-content">
+					<div class="row justify-content-between align-items-center">
+						<div class="col-auto">
+							<a id="sidepanel-toggler" class="sidepanel-toggler d-inline-block d-xl-none" href="#">
+								<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30"
+									role="img">
+									<title>Menu</title>
+									<path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10"
+										stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path>
+								</svg>
+							</a>
+						</div>
+						<div class="app-search-box col">
+							<h1 class="topbar-brand mb-0">TechnoKraft <span>Training &amp; Solution</span> Pvt. Ltd.
+							</h1>
+						</div>
+						<div class="app-utilities col-auto">
+							<div class="app-utility-item app-notifications-dropdown dropdown">
+								<a class="dropdown-toggle no-toggle-arrow" id="notifications-dropdown-toggle"
+									data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false"
+									title="Notifications">
+									<svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-bell icon"
+										fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+										<path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2z" />
+										<path fill-rule="evenodd"
+											d="M8 1.918l-.797.161A4.002 4.002 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4.002 4.002 0 0 0-3.203-3.92L8 1.917zM14.22 12c.223.447.481.801.78 1H1c.299-.199.557-.553.78-1C2.68 10.2 3 6.88 3 6c0-2.42 1.72-4.44 4.005-4.901a1 1 0 1 1 1.99 0A5.002 5.002 0 0 1 13 6c0 .88.32 4.2 1.22 6z" />
+									</svg>
+									<span class="icon-badge">3</span>
+								</a>
+								<div class="dropdown-menu p-0" aria-labelledby="notifications-dropdown-toggle">
+									<div class="dropdown-menu-header p-3">
+										<h5 class="dropdown-menu-title mb-0">Notifications</h5>
+									</div>
+									<div class="dropdown-menu-content">
+										<div class="item p-3">
+											<div class="row gx-2 justify-content-between align-items-center">
+												<div class="col-auto"><img class="profile-image"
+														src="assets/images/profiles/profile-1.png" alt=""></div>
+												<div class="col">
+													<div class="info">
+														<div class="desc">Nikita Patil shared a file with you.</div>
+														<div class="meta"> 2 hrs ago</div>
+													</div>
+												</div>
+											</div><a class="link-mask" href="notifications.html"></a>
+										</div>
+										<div class="item p-3">
+											<div class="row gx-2 justify-content-between align-items-center">
+												<div class="col-auto"><img class="profile-image"
+														src="assets/images/profiles/profile-2.png" alt=""></div>
+												<div class="col">
+													<div class="info">
+														<div class="desc">Kunal Patil sent you a new message.</div>
+														<div class="meta"> 7 days ago</div>
+													</div>
+												</div>
+											</div><a class="link-mask" href="notifications.html"></a>
+										</div>
+									</div>
+									<div class="dropdown-menu-footer p-2 text-center"><a href="notifications.html">View
+											all</a></div>
+								</div>
+							</div>
+							<div class="app-utility-item app-user-dropdown dropdown">
+								<a class="dropdown-toggle" id="user-dropdown-toggle" data-bs-toggle="dropdown" href="#"
+									role="button" aria-expanded="false"><img src="assets/images/user.png"
+										alt="user profile"></a>
+								<ul class="dropdown-menu" aria-labelledby="user-dropdown-toggle">
+									<li><a class="dropdown-item" href="account.html">Profile Info</a></li>
+									<li><a class="dropdown-item" href="help.html">Help</a></li>
+									<li>
+										<hr class="dropdown-divider">
+									</li>
+									<li><a class="dropdown-item" href="login.html">Logout</a></li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="app-sidepanel" class="app-sidepanel">
+			<div id="sidepanel-drop" class="sidepanel-drop"></div>
+			<div class="sidepanel-inner d-flex flex-column">
+				<a href="#" id="sidepanel-close" class="sidepanel-close d-xl-none">&times;</a>
+				<div class="app-user-info px-4 my-4 border-bottom pb-3">
+					<div class="d-flex align-items-center">
+						<img class="profile-image rounded-circle me-3" src="assets/images/user.png" alt=""
+							style="width:40px;height:40px;">
+						<div class="user-details">
+							<div class="user-name fw-bold small">Kunal Patil</div>
+							<div class="user-role text-muted" style="font-size:0.75rem;">College Partner</div>
+						</div>
+					</div>
+					<a href="account.html"
+						class="profile-shortcut d-block mt-2 small text-link text-decoration-none">View Profile</a>
+				</div>
+				<nav id="app-nav-main" class="app-nav app-nav-main flex-grow-1">
+					<ul class="app-menu list-unstyled accordion" id="menu-accordion">
+						<li class="nav-header small text-uppercase text-muted px-4 mb-2 mt-3">MAIN</li>
+						<li class="nav-item"><a class="nav-link" href="index.html"><span class="nav-icon"><i
+										class="fa-solid fa-house"></i></span><span
+									class="nav-link-text">Overview</span></a></li>
+						<li class="nav-item has-submenu">
+							<a class="nav-link submenu-toggle" href="#" data-bs-toggle="collapse"
+								data-bs-target="#submenu-referrals" aria-expanded="false"
+								aria-controls="submenu-referrals">
+								<span class="nav-icon"><i class="fa-solid fa-users"></i></span><span
+									class="nav-link-text">Referrals</span><span class="submenu-arrow"><i
+										class="fa-solid fa-chevron-down small"></i></span>
+							</a>
+							<div id="submenu-referrals" class="collapse submenu" data-bs-parent="#menu-accordion">
+								<ul class="submenu-list list-unstyled">
+									<li class="submenu-item"><a class="submenu-link" href="add-referral.html">Add
+											Referral</a></li>
+									<li class="submenu-item"><a class="submenu-link" href="orders.html">My Referrals</a>
+									</li>
+								</ul>
+							</div>
+						</li>
+
+						<li class="nav-item">
+							<a class="nav-link" href="courses.html">
+								<span class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+								<span class="nav-link-text">Courses</span>
+							</a>
+						</li>
+						<li class="nav-header small text-uppercase text-muted px-4 mb-2 mt-3">BUSINESS</li>
+						<li class="nav-item"><a class="nav-link" href="offers.html"><span class="nav-icon"><i
+										class="fa-solid fa-gift text-warning"></i></span><span
+									class="nav-link-text">Offers</span><span class="ms-2 badge bg-orange">New</span></a>
+						</li>
+						<li class="nav-item"><a class="nav-link" href="earnings.html"><span class="nav-icon"><i
+										class="fa-solid fa-indian-rupee-sign text-success"></i></span><span
+									class="nav-link-text">Earnings</span></a></li>
+						<li class="nav-item"><a class="nav-link" href="payments.html"><span class="nav-icon"><i
+										class="fa-solid fa-receipt"></i></span><span
+									class="nav-link-text">Payments</span></a></li>
+						<li class="nav-header small text-uppercase text-muted px-4 mb-2 mt-3">SUPPORT</li>
+						<li class="nav-item"><a class="nav-link active" href="notifications.html"><span
+									class="nav-icon"><i class="fa-solid fa-bell text-danger"></i></span><span
+									class="nav-link-text">Notifications</span><span
+									class="ms-2 badge bg-danger">3</span></a></li>
+						<li class="nav-item has-submenu">
+							<a class="nav-link submenu-toggle" href="#" data-bs-toggle="collapse"
+								data-bs-target="#submenu-reports" aria-expanded="false" aria-controls="submenu-reports">
+								<span class="nav-icon"><i class="fa-solid fa-chart-line"></i></span><span
+									class="nav-link-text">Reports</span><span class="submenu-arrow"><i
+										class="fa-solid fa-chevron-down small"></i></span>
+							</a>
+							<div id="submenu-reports" class="collapse submenu" data-bs-parent="#menu-accordion">
+								<ul class="submenu-list list-unstyled">
+									<li class="submenu-item"><a class="submenu-link" href="charts.html">Monthly
+											Performance</a></li>
+									<li class="submenu-item"><a class="submenu-link" href="charts.html">Conversion
+											Analytics</a></li>
+								</ul>
+							</div>
+						</li>
+					</ul>
+				</nav>
+				<div class="app-sidepanel-footer border-top pt-2">
+					<nav class="app-nav app-nav-footer">
+						<ul class="app-menu footer-menu list-unstyled">
+							<li class="nav-item">
+								<a class="nav-link" href="#"
+									onclick="if(confirm('Are you sure you want to logout?')) window.location.href='login.html';">
+									<span class="nav-icon"><i class="fa-solid fa-right-from-bracket"></i></span><span
+										class="nav-link-text">Logout</span>
+								</a>
+							</li>
+						</ul>
+					</nav>
+				</div>
+			</div>
+		</div>
+	</header>
+
+
+	<style>
+		:root {
+			--theme-ui-gray: #f8f9fc;
+			--theme-ui-border: #eef0f6;
+		}
+
+		.notif-header {
+			background: linear-gradient(135deg, #2d3561 0%, #1a1f36 100%);
+			padding: 1.5rem;
+			border-radius: 12px;
+			color: #fff;
+			margin-bottom: 1.5rem;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			flex-wrap: wrap;
+			gap: 1rem;
+		}
+
+		.notif-title {
+			font-size: 1.4rem;
+			font-weight: 700;
+			margin: 0;
+		}
+
+		.notif-desc {
+			font-size: 0.9rem;
+			opacity: 0.8;
+			margin-top: 0.2rem;
+		}
+
+		.notif-tabs {
+			border-bottom: 2px solid var(--theme-ui-border);
+			margin-bottom: 1.5rem;
+		}
+
+		.notif-tabs .nav-link {
+			color: #6c757d;
+			font-weight: 500;
+			font-size: 0.9rem;
+			padding: 0.6rem 1rem;
+			border: none;
+			border-bottom: 2px solid transparent;
+			margin-bottom: -2px;
+			transition: all 0.2s;
+		}
+
+		.notif-tabs .nav-link:hover {
+			color: #6c5ce7;
+		}
+
+		.notif-tabs .nav-link.active {
+			color: #6c5ce7;
+			border-bottom-color: #6c5ce7;
+			font-weight: 600;
+		}
+
+		.notif-card {
+			background: #fff;
+			border: 1px solid var(--theme-ui-border);
+			border-radius: 10px;
+			padding: 1.25rem;
+			margin-bottom: 1rem;
+			display: flex;
+			gap: 1rem;
+			align-items: flex-start;
+			transition: all 0.2s;
+			box-shadow: 0 2px 8px rgba(26, 31, 54, 0.04);
+		}
+
+		.notif-card:hover {
+			border-color: #d1d6e8;
+			box-shadow: 0 4px 12px rgba(26, 31, 54, 0.06);
+		}
+
+		.notif-card.unread {
+			background: #fcfcff;
+			border-left: 4px solid #6c5ce7;
+		}
+
+		.notif-icon-box {
+			width: 44px;
+			height: 44px;
+			border-radius: 10px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 1.1rem;
+			flex-shrink: 0;
+		}
+
+		.icon-lead {
+			background: #f0effe;
+			color: #6c5ce7;
+		}
+
+		.icon-conv {
+			background: #e8f5e9;
+			color: #2e7d32;
+		}
+
+		.icon-pay {
+			background: #fff8e6;
+			color: #f39c12;
+		}
+
+		.icon-offer {
+			background: #fff0f0;
+			color: #d63031;
+		}
+
+		.notif-content {
+			flex: 1;
+		}
+
+		.notif-meta {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			margin-bottom: 0.35rem;
+		}
+
+		.notif-type {
+			font-size: 0.75rem;
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.05em;
+			padding: 0.2rem 0.5rem;
+			border-radius: 6px;
+		}
+
+		.notif-time {
+			font-size: 0.75rem;
+			color: #6c757d;
+			display: flex;
+			align-items: center;
+			gap: 0.3rem;
+		}
+
+		.type-lead {
+			background: #e0dcfc;
+			color: #493baf;
+		}
+
+		.type-conv {
+			background: #cce8d0;
+			color: #1b5e20;
+		}
+
+		.type-pay {
+			background: #fdecc0;
+			color: #b8760b;
+		}
+
+		.type-offer {
+			background: #fcdbd8;
+			color: #b71c1c;
+		}
+
+		.notif-head {
+			font-size: 0.95rem;
+			font-weight: 600;
+			color: #1a1f36;
+			margin-bottom: 0.25rem;
+		}
+
+		.notif-text {
+			font-size: 0.85rem;
+			color: #6c757d;
+			line-height: 1.4;
+			margin-bottom: 0.8rem;
+		}
+
+		.notif-actions {
+			display: flex;
+			gap: 0.75rem;
+			align-items: center;
+		}
+
+		.btn-notif-action {
+			font-size: 0.8rem;
+			font-weight: 600;
+			padding: 0.35rem 0.85rem;
+			border-radius: 6px;
+			text-decoration: none;
+			display: inline-flex;
+			align-items: center;
+			gap: 0.35rem;
+			transition: background 0.2s;
+		}
+
+		.btn-notif-primary {
+			background: #f0effe;
+			color: #6c5ce7;
+		}
+
+		.btn-notif-primary:hover {
+			background: #e0dcfc;
+		}
+
+		.btn-notif-text {
+			background: transparent;
+			color: #6c757d;
+		}
+
+		.btn-notif-text:hover {
+			background: #f8f9fc;
+			color: #1a1f36;
+		}
+	</style>
+
+	<div class="app-wrapper">
+		<div class="app-content pt-3 p-md-3 p-lg-4">
+			<div class="container-xl">
+
+				<div class="notif-header">
+					<div>
+						<div class="notif-title"><i class="fa-regular fa-bell me-2" style="color:#a678f5;"></i>
+							Notifications</div>
+						<div class="notif-desc">Stay updated with your latest leads, earnings, and system announcements.
+						</div>
+					</div>
+					<div>
+						<button class="btn btn-light btn-sm text-primary fw-bold px-3 py-2"
+							onclick="document.querySelectorAll('.unread').forEach(e => e.classList.remove('unread')); document.getElementById('top-badge').innerText='0';"><i
+								class="fa-solid fa-check-double me-2"></i>Mark all as read</button>
+					</div>
+				</div>
+
+				<ul class="nav notif-tabs" id="notifTabs" role="tablist">
+					<li class="nav-item">
+						<button class="nav-link active" data-bs-toggle="tab" data-bs-target="#pane-all">All <span
+								class="badge bg-secondary ms-1 rounded-pill" id="top-badge">3</span></button>
+					</li>
+					<li class="nav-item">
+						<button class="nav-link" data-bs-toggle="tab" data-bs-target="#pane-leads">Leads &
+							Conversions</button>
+					</li>
+					<li class="nav-item">
+						<button class="nav-link" data-bs-toggle="tab" data-bs-target="#pane-payments">Payments</button>
+					</li>
+					<li class="nav-item">
+						<button class="nav-link" data-bs-toggle="tab" data-bs-target="#pane-offers">Offers</button>
+					</li>
+				</ul>
+
+				<div class="tab-content" id="notifTabContent">
+
+					<!-- ALL -->
+					<div class="tab-pane fade show active" id="pane-all">
+
+						<!-- Item 1: Lead Update (Unread) -->
+						<div class="notif-card unread filter-lead">
+							<div class="notif-icon-box icon-lead"><i class="fa-solid fa-user-plus"></i></div>
+							<div class="notif-content">
+								<div class="notif-meta">
+									<span class="notif-type type-lead">Lead Update</span>
+									<span class="notif-time"><i class="fa-regular fa-clock"></i> 10 mins ago</span>
+								</div>
+								<div class="notif-head">New Lead Assigned: Pranav Deshmukh</div>
+								<div class="notif-text">Pranav Deshmukh has shown interest in the Java Full Stack
+									course. Please follow up.</div>
+								<div class="notif-actions">
+									<a href="orders.html" class="btn-notif-action btn-notif-primary"><i
+											class="fa-solid fa-eye"></i> View Lead</a>
+									<button class="btn-notif-action btn-notif-text"
+										onclick="this.closest('.notif-card').classList.remove('unread')">Mark as
+										read</button>
+								</div>
+							</div>
+						</div>
+
+						<!-- Item 2: Conversion (Unread) -->
+						<div class="notif-card unread filter-lead">
+							<div class="notif-icon-box icon-conv"><i class="fa-solid fa-award"></i></div>
+							<div class="notif-content">
+								<div class="notif-meta">
+									<span class="notif-type type-conv">Conversion</span>
+									<span class="notif-time"><i class="fa-regular fa-clock"></i> 2 hours ago</span>
+								</div>
+								<div class="notif-head">Student Enrolled Successfully 🎯</div>
+								<div class="notif-text">Congratulations! Your referral Sneha Kulkarni has successfully
+									enrolled in Data Science & ML Bootcamp. Commission of ₹3,500 has been credited to
+									your Earnings.</div>
+								<div class="notif-actions">
+									<a href="earnings.html" class="btn-notif-action btn-notif-primary"><i
+											class="fa-solid fa-indian-rupee-sign"></i> View Earnings</a>
+									<button class="btn-notif-action btn-notif-text"
+										onclick="this.closest('.notif-card').classList.remove('unread')">Mark as
+										read</button>
+								</div>
+							</div>
+						</div>
+
+						<!-- Item 3: Payment (Unread) -->
+						<div class="notif-card unread filter-pay">
+							<div class="notif-icon-box icon-pay"><i class="fa-solid fa-building-columns"></i></div>
+							<div class="notif-content">
+								<div class="notif-meta">
+									<span class="notif-type type-pay">Payment</span>
+									<span class="notif-time"><i class="fa-regular fa-clock"></i> 1 day ago</span>
+								</div>
+								<div class="notif-head">Payment Processed to Bank Account</div>
+								<div class="notif-text">Your withdrawal request of ₹12,500 has been successfully
+									processed via NEFT (Ref: N05432900). It should reflect in your account within 24
+									hours.</div>
+								<div class="notif-actions">
+									<a href="payments.html" class="btn-notif-action btn-notif-primary"><i
+											class="fa-solid fa-receipt"></i> View Receipt</a>
+									<button class="btn-notif-action btn-notif-text"
+										onclick="this.closest('.notif-card').classList.remove('unread')">Mark as
+										read</button>
+								</div>
+							</div>
+						</div>
+
+						<!-- Item 4: Offer -->
+						<div class="notif-card filter-offer">
+							<div class="notif-icon-box icon-offer"><i class="fa-solid fa-fire-flame-curved"></i></div>
+							<div class="notif-content">
+								<div class="notif-meta">
+									<span class="notif-type type-offer">Offer</span>
+									<span class="notif-time"><i class="fa-regular fa-clock"></i> 3 days ago</span>
+								</div>
+								<div class="notif-head">March Madness: Extra 5% Commission</div>
+								<div class="notif-text">From March 15 to March 31, earn an extra 5% standard commission
+									on all Cloud & DevOps course enrollments.</div>
+								<div class="notif-actions">
+									<a href="offers.html" class="btn-notif-action btn-notif-primary"><i
+											class="fa-solid fa-gift"></i> View Offers</a>
+								</div>
+							</div>
+						</div>
+
+						<div class="text-center mt-5 mb-3">
+							<button class="btn btn-light text-muted fw-bold px-4 border">Load More
+								Notifications</button>
+						</div>
+
+					</div><!-- /pane-all -->
+
+					<!-- Leads -->
+					<div class="tab-pane fade" id="pane-leads">
+						<div class="notif-clone-target-lead"></div>
+						<div class="text-center py-5 text-muted"><i
+								class="fa-solid fa-inbox fa-2x mb-3 opacity-50"></i><br>No more lead updates</div>
+					</div>
+					<!-- Payments -->
+					<div class="tab-pane fade" id="pane-payments">
+						<div class="notif-clone-target-pay"></div>
+						<div class="text-center py-5 text-muted"><i
+								class="fa-solid fa-inbox fa-2x mb-3 opacity-50"></i><br>No more payment updates</div>
+					</div>
+					<!-- Offers -->
+					<div class="tab-pane fade" id="pane-offers">
+						<div class="notif-clone-target-offer"></div>
+						<div class="text-center py-5 text-muted"><i
+								class="fa-solid fa-inbox fa-2x mb-3 opacity-50"></i><br>No more offer updates</div>
+					</div>
+
+				</div>
+
+			</div>
+		</div>
+		<footer class="app-footer">
+			<div class="container text-center py-3">
+				<small class="copyright">Design by <a class="app-link" href="https://www.technokraftservices.com/"
+						target="_blank" rel="noopener noreferrer">Technokraft Services LLP</a> | <a class="app-link"
+						href="https://tts.net.in/" target="_blank" rel="noopener noreferrer">TechnoKraft Training &amp;
+						Solution Pvt. Ltd.</a></small>
+			</div>
+		</footer>
+
+	</div><!-- /app-wrapper -->
+
+	<script src="assets/plugins/popper.min.js"></script>
+	<script src="assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+	<script src="assets/js/app.js"></script>
+	<script>
+		// ── Countdown Timer (target: end of month) ──
+		(function () {
+			const target = new Date('2026-03-31T23:59:59');
+			function pad(n) { return String(n).padStart(2, '0'); }
+			function tick() {
+				const now = new Date();
+				const diff = target - now;
+				if (diff <= 0) {
+					['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach(id => document.getElementById(id).textContent = '00');
+					return;
+				}
+				document.getElementById('cd-days').textContent = pad(Math.floor(diff / 86400000));
+				document.getElementById('cd-hours').textContent = pad(Math.floor((diff % 86400000) / 3600000));
+				document.getElementById('cd-mins').textContent = pad(Math.floor((diff % 3600000) / 60000));
+				document.getElementById('cd-secs').textContent = pad(Math.floor((diff % 60000) / 1000));
+			}
+			tick();
+			setInterval(tick, 1000);
+		})();
+
+		// ── Clone cards into filtered tabs ──
+		document.addEventListener('DOMContentLoaded', function () {
+			// Course tab — clone first 5 course cards (col-xl-4 cards)
+			const courseCards = document.querySelectorAll('#pane-all .row:nth-of-type(1) .offer-card');
+			const courseTarget = document.getElementById('course-cards-clone');
+			courseCards.forEach(card => {
+				const wrap = document.createElement('div');
+				wrap.className = 'col-12 col-md-6 col-xl-4';
+				wrap.innerHTML = card.parentElement.innerHTML || card.outerHTML;
+				// just clone the col div
+				courseTarget.appendChild(card.closest('.col-12').cloneNode(true));
+			});
+
+			// Referral tab — clone referral cards
+			const refCards = document.querySelectorAll('#pane-all .row:nth-of-type(2) .col-12');
+			const refTarget = document.getElementById('referral-cards-clone');
+			refCards.forEach(col => refTarget.appendChild(col.cloneNode(true)));
+
+			// Placement tab — clone placement cards
+			const plCards = document.querySelectorAll('#pane-all .row:nth-of-type(3) .col-12');
+			const plTarget = document.getElementById('placement-cards-clone');
+			plCards.forEach(col => plTarget.appendChild(col.cloneNode(true)));
+		});
+	</script>
+</body>
+
+</html>
+<script>
+	document.addEventListener("DOMContentLoaded", function () {
+		const leads = document.querySelectorAll('.filter-lead');
+		const pay = document.querySelectorAll('.filter-pay');
+		const offer = document.querySelectorAll('.filter-offer');
+
+		document.querySelector('.notif-clone-target-lead').append(...Array.from(leads).map(e => e.cloneNode(true)));
+		document.querySelector('.notif-clone-target-pay').append(...Array.from(pay).map(e => e.cloneNode(true)));
+		document.querySelector('.notif-clone-target-offer').append(...Array.from(offer).map(e => e.cloneNode(true)));
+	});
+</script>
+<script src="assets/plugins/popper.min.js"></script>
+<script src="assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+
+</html>

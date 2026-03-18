@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<title>My Referrals | TTS College Dashboard</title>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="TTS Referral Management - My Referrals">
+	<meta name="author" content="Technokraft Services LLP">
+	<link rel="shortcut icon" href="favicon.ico">
+	<script defer src="assets/plugins/fontawesome/js/all.min.js"></script>
+	<link id="theme-style" rel="stylesheet" href="assets/css/portal.css">
+	<link rel="stylesheet" href="assets/css/custom.css">
+	<style>
+		.referral-table thead th {
+			font-weight: 600;
+			font-size: 0.82rem;
+			text-transform: uppercase;
+			letter-spacing: 0.04em;
+			color: #5d6778;
+			white-space: nowrap;
+			vertical-align: middle;
+		}
+
+		.referral-table tbody td {
+			vertical-align: middle;
+			font-size: 0.92rem;
+		}
+
+		.referral-table tbody tr:hover {
+			background: #f1f3f5;
+		}
+
+		.badge-status {
+			font-size: 0.78rem;
+			padding: 0.35em 0.75em;
+			border-radius: 20px;
+			font-weight: 600;
+		}
+
+		.badge-new {
+			background: #e3f0fb;
+			color: #1976d2;
+		}
+
+		.badge-contacted {
+			background: #fff8e1;
+			color: #f57c00;
+		}
+
+		.badge-interested {
+			background: #e8f5e9;
+			color: #2e7d32;
+		}
+
+		.badge-not-interested {
+			background: #fce4ec;
+			color: #c62828;
+		}
+
+		.badge-converted {
+			background: #e0f2f1;
+			color: #00695c;
+		}
+
+		.action-btns .btn {
+			padding: 0.25rem 0.55rem;
+			font-size: 0.8rem;
+			border-radius: 8px;
+			margin: 0 2px;
+			border-color: #e7e9ed;
+			background: transparent;
+		}
+
+		.action-btns .btn:hover,
+		.action-btns .btn:focus {
+			background: #f1f3f5;
+			border-color: #e7e9ed;
+			color: inherit;
+			box-shadow: none;
+		}
+
+		.action-btns .btn:disabled {
+			opacity: 0.55;
+			pointer-events: auto;
+		}
+
+		.table-toolbar {
+			display: grid;
+			grid-template-columns: 1fr auto;
+			gap: 0.5rem 0.75rem;
+			align-items: center;
+			margin-bottom: 0.75rem;
+		}
+
+		.search-box {
+			position: relative;
+		}
+
+		.search-box i,
+		.search-box svg {
+			position: absolute;
+			left: 10px;
+			top: 50%;
+			transform: translateY(-50%);
+			color: #aaa;
+			font-size: 0.85rem;
+			width: 0.9rem;
+			height: 0.9rem;
+		}
+
+		.search-box {
+			flex: 1 1 260px;
+			max-width: 320px;
+		}
+
+		.search-box input {
+			padding-left: 32px;
+			border-radius: 8px;
+			width: 100%;
+		}
+
+		.filter-select {
+			border-radius: 8px;
+			font-size: 0.875rem;
+			padding: 0.4rem 0.8rem;
+			min-width: 160px;
+		}
+
+		.page-size-select {
+			border-radius: 8px;
+			font-size: 0.875rem;
+			padding: 0.4rem 0.75rem;
+		}
+
+		.pagination-info {
+			font-size: 0.85rem;
+			color: #6c757d;
+		}
+
+		.sortable {
+			cursor: pointer;
+			user-select: none;
+		}
+
+		.sortable i {
+			font-size: 0.7rem;
+			margin-left: 4px;
+			color: #adb5bd;
+		}
+
+		.sortable.asc i {
+			color: #5b99ea;
+		}
+
+		.sortable.desc i {
+			color: #5b99ea;
+		}
+
+		.no-data {
+			text-align: center;
+			padding: 3rem;
+			color: #adb5bd;
+		}
+
+		.no-data i {
+			font-size: 2.5rem;
+			margin-bottom: 1rem;
+			display: block;
+		}
+
+		.btn-add-referral {
+			border-radius: 8px;
+			font-weight: 600;
+			padding: 0.5rem 1.25rem;
+		}
+
+		.breadcrumb-item a {
+			text-decoration: none;
+			color: #5d6778;
+		}
+
+		.highlight {
+			background: #fff9c4;
+		}
+
+		.modal-header {
+			border-bottom: 1px solid #e7e9ed;
+		}
+
+		.modal-footer {
+			border-top: 1px solid #e7e9ed;
+		}
+
+		.view-field-label {
+			font-size: 0.8rem;
+			color: #5d6778;
+			font-weight: 600;
+			text-transform: uppercase;
+			letter-spacing: 0.04em;
+			margin-bottom: 2px;
+		}
+
+		.view-field-value {
+			font-size: 0.95rem;
+			color: #252930;
+			margin-bottom: 1rem;
+		}
+
+		.toast-container {
+			z-index: 1060;
+		}
+
+		@media (max-width: 768px) {
+			.table-toolbar {
+				grid-template-columns: 1fr;
+			}
+
+			.search-box {
+				max-width: 100%;
+			}
+
+			.action-btns {
+				display: flex;
+				flex-wrap: nowrap;
+			}
+		}
+	</style>
+</head>
+
+<body class="app">
+	<header class="app-header fixed-top">
+		<div class="app-header-inner">
+			<div class="container-fluid py-2">
+				<div class="app-header-content">
+					<div class="row justify-content-between align-items-center">
+						<div class="col-auto">
+							<a id="sidepanel-toggler" class="sidepanel-toggler d-inline-block d-xl-none" href="#">
+								<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30"
+									role="img">
+									<title>Menu</title>
+									<path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10"
+										stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path>
+								</svg>
+							</a>
+						</div>
+						<div class="app-search-box col">
+							<h1 class="topbar-brand mb-0">TechnoKraft <span>Training &amp; Solution</span> Pvt. Ltd.
+							</h1>
+						</div>
+						<div class="app-utilities col-auto">
+							<div class="app-utility-item app-notifications-dropdown dropdown">
+								<a class="dropdown-toggle no-toggle-arrow" id="notifications-dropdown-toggle"
+									data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false"
+									title="Notifications">
+									<svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-bell icon"
+										fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+										<path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2z" />
+										<path fill-rule="evenodd"
+											d="M8 1.918l-.797.161A4.002 4.002 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4.002 4.002 0 0 0-3.203-3.92L8 1.917zM14.22 12c.223.447.481.801.78 1H1c.299-.199.557-.553.78-1C2.68 10.2 3 6.88 3 6c0-2.42 1.72-4.44 4.005-4.901a1 1 0 1 1 1.99 0A5.002 5.002 0 0 1 13 6c0 .88.32 4.2 1.22 6z" />
+									</svg>
+									<span class="icon-badge">3</span>
+								</a>
+								<div class="dropdown-menu p-0" aria-labelledby="notifications-dropdown-toggle">
+									<div class="dropdown-menu-header p-3">
+										<h5 class="dropdown-menu-title mb-0">Notifications</h5>
+									</div>
+									<div class="dropdown-menu-content">
+										<div class="item p-3">
+											<div class="row gx-2 justify-content-between align-items-center">
+												<div class="col-auto"><img class="profile-image"
+														src="assets/images/profiles/profile-1.png" alt=""></div>
+												<div class="col">
+													<div class="info">
+														<div class="desc">Nikita Patil shared a file with you.</div>
+														<div class="meta"> 2 hrs ago</div>
+													</div>
+												</div>
+											</div><a class="link-mask" href="notifications.html"></a>
+										</div>
+									</div>
+									<div class="dropdown-menu-footer p-2 text-center"><a href="notifications.html">View
+											all</a></div>
+								</div>
+							</div>
+							<div class="app-utility-item app-user-dropdown dropdown">
+								<a class="dropdown-toggle" id="user-dropdown-toggle" data-bs-toggle="dropdown" href="#"
+									role="button" aria-expanded="false"><img src="assets/images/user.png"
+										alt="user profile"></a>
+								<ul class="dropdown-menu" aria-labelledby="user-dropdown-toggle">
+									<li><a class="dropdown-item" href="account.html">Profile Info</a></li>
+									<li><a class="dropdown-item" href="help.html">Help</a></li>
+									<li>
+										<hr class="dropdown-divider">
+									</li>
+									<li><a class="dropdown-item" href="login.html">Logout</a></li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="app-sidepanel" class="app-sidepanel">
+			<div id="sidepanel-drop" class="sidepanel-drop"></div>
+			<div class="sidepanel-inner d-flex flex-column">
+				<a href="#" id="sidepanel-close" class="sidepanel-close d-xl-none">&times;</a>
+				<div class="app-user-info px-4 my-4 border-bottom pb-3">
+					<div class="d-flex align-items-center">
+						<img class="profile-image rounded-circle me-3" src="assets/images/user.png" alt=""
+							style="width:40px;height:40px;">
+						<div class="user-details">
+							<div class="user-name fw-bold small">Kunal Patil</div>
+							<div class="user-role text-muted" style="font-size:0.75rem;">College Partner</div>
+						</div>
+					</div>
+					<a href="account.html"
+						class="profile-shortcut d-block mt-2 small text-link text-decoration-none">View Profile</a>
+				</div>
+				<nav id="app-nav-main" class="app-nav app-nav-main flex-grow-1">
+					<ul class="app-menu list-unstyled accordion" id="menu-accordion">
+						<li class="nav-header small text-uppercase text-muted px-4 mb-2 mt-3">MAIN</li>
+						<li class="nav-item"><a class="nav-link" href="index.html"><span class="nav-icon"><i
+										class="fa-solid fa-house"></i></span><span
+									class="nav-link-text">Overview</span></a></li>
+						<li class="nav-item has-submenu">
+							<a class="nav-link submenu-toggle active" href="#" data-bs-toggle="collapse"
+								data-bs-target="#submenu-referrals" aria-expanded="true"
+								aria-controls="submenu-referrals">
+								<span class="nav-icon"><i class="fa-solid fa-users"></i></span><span
+									class="nav-link-text">Referrals</span><span class="submenu-arrow"><i
+										class="fa-solid fa-chevron-down small"></i></span>
+							</a>
+							<div id="submenu-referrals" class="collapse submenu show" data-bs-parent="#menu-accordion">
+								<ul class="submenu-list list-unstyled">
+									<li class="submenu-item"><a class="submenu-link" href="add-referral.html">Add
+											Referral</a></li>
+									<li class="submenu-item"><a class="submenu-link active" href="orders.html">My
+											Referrals</a></li>
+								</ul>
+							</div>
+						</li>
+
+						<li class="nav-item">
+							<a class="nav-link" href="courses.html">
+								<span class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+								<span class="nav-link-text">Courses</span>
+							</a>
+						</li>
+						<li class="nav-header small text-uppercase text-muted px-4 mb-2 mt-3">BUSINESS</li>
+						<li class="nav-item"><a class="nav-link" href="offers.html"><span class="nav-icon"><i
+										class="fa-solid fa-gift text-warning"></i></span><span
+									class="nav-link-text">Offers</span><span class="ms-2 badge bg-orange">New</span></a>
+						</li>
+						<li class="nav-item"><a class="nav-link" href="earnings.html"><span class="nav-icon"><i
+										class="fa-solid fa-indian-rupee-sign text-success"></i></span><span
+									class="nav-link-text">Earnings</span></a></li>
+						<li class="nav-item"><a class="nav-link" href="payments.html"><span class="nav-icon"><i
+										class="fa-solid fa-receipt"></i></span><span
+									class="nav-link-text">Payments</span></a></li>
+						<li class="nav-header small text-uppercase text-muted px-4 mb-2 mt-3">SUPPORT</li>
+						<li class="nav-item"><a class="nav-link" href="notifications.html"><span class="nav-icon"><i
+										class="fa-solid fa-bell text-danger"></i></span><span
+									class="nav-link-text">Notifications</span><span
+									class="ms-2 badge bg-danger">3</span></a></li>
+						<li class="nav-item has-submenu">
+							<a class="nav-link submenu-toggle" href="#" data-bs-toggle="collapse"
+								data-bs-target="#submenu-reports" aria-expanded="false" aria-controls="submenu-reports">
+								<span class="nav-icon"><i class="fa-solid fa-chart-line"></i></span><span
+									class="nav-link-text">Reports</span><span class="submenu-arrow"><i
+										class="fa-solid fa-chevron-down small"></i></span>
+							</a>
+							<div id="submenu-reports" class="collapse submenu" data-bs-parent="#menu-accordion">
+								<ul class="submenu-list list-unstyled">
+									<li class="submenu-item"><a class="submenu-link" href="charts.html">Monthly
+											Performance</a></li>
+									<li class="submenu-item"><a class="submenu-link" href="charts.html">Conversion
+											Analytics</a></li>
+								</ul>
+							</div>
+						</li>
+					</ul>
+				</nav>
+				<div class="app-sidepanel-footer border-top pt-2">
+					<nav class="app-nav app-nav-footer">
+						<ul class="app-menu footer-menu list-unstyled">
+							<li class="nav-item">
+								<a class="nav-link" href="#"
+									onclick="if(confirm('Are you sure you want to logout?')) window.location.href='login.html';">
+									<span class="nav-icon"><i class="fa-solid fa-right-from-bracket"></i></span><span
+										class="nav-link-text">Logout</span>
+								</a>
+							</li>
+						</ul>
+					</nav>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<div class="app-wrapper">
+		<div class="app-content pt-3 p-md-3 p-lg-4">
+			<div class="container-xl">
+
+				<!-- Page Header -->
+				<div class="row g-3 mb-4 align-items-center justify-content-between">
+					<div class="col-auto">
+						<nav aria-label="breadcrumb">
+							<ol class="breadcrumb mb-1">
+								<li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+								<li class="breadcrumb-item active">My Referrals</li>
+							</ol>
+						</nav>
+						<h1 class="app-page-title mb-0"><i class="fa-solid fa-users me-2 text-primary"></i>My Referrals
+						</h1>
+					</div>
+					<div class="col-auto">
+						<a class="btn app-btn-primary btn-add-referral" href="add-referral.html">
+							<i class="fa-solid fa-plus me-2"></i>Add New Referral
+						</a>
+					</div>
+				</div>
+
+				<!-- Stats Row -->
+				<div class="row g-3 mb-4">
+					<div class="col-6 col-md-3">
+						<div class="app-card app-card-stat shadow-sm h-100">
+							<div class="app-card-body p-3">
+								<h4 class="stats-type mb-1">Total</h4>
+								<div class="stats-figure stats-blue" id="stat-total">15</div>
+								<div class="stats-meta text-muted"><i class="fa-solid fa-users me-1"></i>All Referrals
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-6 col-md-3">
+						<div class="app-card app-card-stat shadow-sm h-100">
+							<div class="app-card-body p-3">
+								<h4 class="stats-type mb-1">Converted</h4>
+								<div class="stats-figure stats-green" id="stat-converted">4</div>
+								<div class="stats-meta text-muted"><i class="fa-solid fa-circle-check me-1"></i>Enrolled
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-6 col-md-3">
+						<div class="app-card app-card-stat shadow-sm h-100">
+							<div class="app-card-body p-3">
+								<h4 class="stats-type mb-1">Active</h4>
+								<div class="stats-figure stats-orange" id="stat-active">8</div>
+								<div class="stats-meta text-muted"><i class="fa-solid fa-clock me-1"></i>In Progress
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-6 col-md-3">
+						<div class="app-card app-card-stat shadow-sm h-100">
+							<div class="app-card-body p-3">
+								<h4 class="stats-type mb-1">Dropped</h4>
+								<div class="stats-figure" id="stat-dropped">3</div>
+								<div class="stats-meta text-muted"><i class="fa-solid fa-xmark me-1"></i>Not Interested
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Main Table Card -->
+				<div class="app-card shadow-sm mb-5">
+					<div class="app-card-header p-3">
+						<div class="d-flex align-items-center">
+							<i class="fa-solid fa-table-list me-2 text-muted"></i>
+							<h4 class="app-card-title mb-0">Referral Records</h4>
+						</div>
+					</div>
+					<div class="app-card-body p-3 p-lg-4">
+
+						<!-- Toolbar -->
+						<div class="table-toolbar">
+							<div class="d-flex flex-wrap gap-2 align-items-center">
+								<!-- Search -->
+								<div class="search-box">
+									<i class="fa-solid fa-magnifying-glass"></i>
+									<input type="text" id="searchInput" class="form-control form-control-sm"
+										placeholder="Search name, phone, course...">
+								</div>
+								<!-- Status Filter -->
+								<select id="statusFilter" class="form-select form-select-sm filter-select">
+									<option value="">All Status</option>
+									<option value="NEW">NEW</option>
+									<option value="CONTACTED">CONTACTED</option>
+									<option value="INTERESTED">INTERESTED</option>
+									<option value="NOT_INTERESTED">NOT INTERESTED</option>
+									<option value="CONVERTED">CONVERTED</option>
+								</select>
+								<!-- Course Filter -->
+								<select id="courseFilter" class="form-select form-select-sm filter-select">
+									<option value="">All Courses</option>
+									<option value="Java Full Stack">Java Full Stack</option>
+									<option value="Python Development">Python Development</option>
+									<option value="Data Science">Data Science</option>
+									<option value="Web Development">Web Development</option>
+								</select>
+								<!-- Batch Filter -->
+								<select id="batchFilter" class="form-select form-select-sm filter-select">
+									<option value="">All Batches</option>
+									<option value="Morning">Morning</option>
+									<option value="Evening">Evening</option>
+									<option value="Weekend">Weekend</option>
+								</select>
+							</div>
+							<div class="d-flex gap-2 align-items-center">
+								<label class="text-muted small mb-0">Show:</label>
+								<select id="pageSizeSelect" class="form-select form-select-sm page-size-select"
+									style="width:80px;">
+									<option value="25" selected>25</option>
+									<option value="50">50</option>
+									<option value="100">100</option>
+								</select>
+							</div>
+						</div>
+
+						<!-- Table -->
+						<div class="table-responsive">
+							<table class="table referral-table mb-0">
+								<thead class="table-light">
+									<tr>
+										<th class="sortable" data-col="id">#ID <i class="fa-solid fa-sort"></i></th>
+										<th class="sortable" data-col="name">Student Name <i
+												class="fa-solid fa-sort"></i></th>
+										<th class="sortable" data-col="phone">Phone <i class="fa-solid fa-sort"></i>
+										</th>
+										<th>Email</th>
+										<th class="sortable" data-col="course">Course <i class="fa-solid fa-sort"></i>
+										</th>
+										<th class="sortable" data-col="batch">Batch <i class="fa-solid fa-sort"></i>
+										</th>
+										<th>Qualification</th>
+										<th class="sortable" data-col="status">Status <i class="fa-solid fa-sort"></i>
+										</th>
+										<th class="sortable" data-col="date">Date <i class="fa-solid fa-sort"></i></th>
+										<th class="text-center">Actions</th>
+									</tr>
+								</thead>
+								<tbody id="referralTableBody"></tbody>
+							</table>
+							<div id="noDataMsg" class="no-data" style="display:none;">
+								<i class="fa-solid fa-inbox"></i>
+								<p class="mb-0">No referrals found matching your criteria.</p>
+							</div>
+						</div>
+
+						<!-- Pagination Footer -->
+						<div class="row align-items-center mt-3">
+							<div class="col-auto">
+								<span class="pagination-info" id="paginationInfo"></span>
+							</div>
+							<div class="col">
+								<nav aria-label="Referrals pagination">
+									<ul class="pagination pagination-sm justify-content-end mb-0"
+										id="paginationControls"></ul>
+								</nav>
+							</div>
+						</div>
+					</div>
+				</div>
+
+			</div>
+		</div>
+
+		<footer class="app-footer">
+			<div class="container text-center py-3">
+				<small class="copyright">Design by <a class="app-link" href="https://www.technokraftservices.com/"
+						target="_blank" rel="noopener noreferrer">Technokraft Services LLP</a> | <a class="app-link"
+						href="https://tts.net.in/" target="_blank" rel="noopener noreferrer">TechnoKraft Training &amp;
+						Solution Pvt. Ltd.</a></small>
+			</div>
+		</footer>
+	</div>
+
+	<!-- View Modal -->
+	<div class="modal fade" id="viewModal" tabindex="-1" aria-labelledby="viewModalLabel" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered modal-lg">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title" id="viewModalLabel"><i
+							class="fa-solid fa-eye me-2 text-primary"></i>Referral Details</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body p-4">
+					<div class="row g-3">
+						<div class="col-12 col-md-4">
+							<div class="view-field-label">Student Name</div>
+							<div class="view-field-value fw-semibold" id="view-name">-</div>
+						</div>
+						<div class="col-12 col-md-4">
+							<div class="view-field-label">Phone Number</div>
+							<div class="view-field-value" id="view-phone">-</div>
+						</div>
+						<div class="col-12 col-md-4">
+							<div class="view-field-label">Email</div>
+							<div class="view-field-value" id="view-email">-</div>
+						</div>
+						<div class="col-12 col-md-4">
+							<div class="view-field-label">Course Interested</div>
+							<div class="view-field-value" id="view-course">-</div>
+						</div>
+						<div class="col-12 col-md-4">
+							<div class="view-field-label">Preferred Batch</div>
+							<div class="view-field-value" id="view-batch">-</div>
+						</div>
+						<div class="col-12 col-md-4">
+							<div class="view-field-label">Qualification</div>
+							<div class="view-field-value" id="view-qual">-</div>
+						</div>
+						<div class="col-12 col-md-4">
+							<div class="view-field-label">Status</div>
+							<div class="view-field-value" id="view-status">-</div>
+						</div>
+						<div class="col-12 col-md-4">
+							<div class="view-field-label">Referral Date</div>
+							<div class="view-field-value" id="view-date">-</div>
+						</div>
+						<div class="col-12">
+							<div class="view-field-label">Notes / Remarks</div>
+							<div class="view-field-value" id="view-notes">-</div>
+						</div>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Edit Modal -->
+	<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered modal-lg">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title" id="editModalLabel"><i
+							class="fa-solid fa-pen-to-square me-2 text-warning"></i>Edit Referral</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body p-4">
+					<form id="editForm">
+						<input type="hidden" id="edit-id">
+						<div class="row g-3">
+							<div class="col-12 col-md-6">
+								<label for="edit-name" class="form-label fw-medium">Student Name <span
+										class="text-danger">*</span></label>
+								<input type="text" class="form-control" id="edit-namef" required>
+							</div>
+							<div class="col-12 col-md-6">
+								<label for="edit-phone" class="form-label fw-medium">Phone Number <span
+										class="text-danger">*</span></label>
+								<input type="tel" class="form-control" id="edit-phonef" maxlength="10" required>
+							</div>
+							<div class="col-12 col-md-6">
+								<label class="form-label fw-medium">Email</label>
+								<input type="email" class="form-control" id="edit-emailf">
+							</div>
+							<div class="col-12 col-md-6">
+								<label class="form-label fw-medium">Course Interested <span
+										class="text-danger">*</span></label>
+								<select class="form-select" id="edit-coursef" required>
+									<option value="">Select course</option>
+									<option value="Java Full Stack">Java Full Stack</option>
+									<option value="Python Development">Python Development</option>
+									<option value="Data Science">Data Science</option>
+									<option value="Web Development">Web Development</option>
+								</select>
+							</div>
+							<div class="col-12 col-md-6">
+								<label class="form-label fw-medium">Preferred Batch</label>
+								<select class="form-select" id="edit-batchf">
+									<option value="">Select batch</option>
+									<option value="Morning">Morning</option>
+									<option value="Evening">Evening</option>
+									<option value="Weekend">Weekend</option>
+								</select>
+							</div>
+							<div class="col-12 col-md-6">
+								<label class="form-label fw-medium">Qualification</label>
+								<input type="text" class="form-control" id="edit-qualf" placeholder="e.g. B.E., BCA">
+							</div>
+							<div class="col-12">
+								<label class="form-label fw-medium">Notes / Remarks</label>
+								<textarea class="form-control" id="edit-notesf" rows="3"></textarea>
+							</div>
+						</div>
+					</form>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+					<button type="button" class="btn app-btn-primary" id="saveEditBtn"><i
+							class="fa-solid fa-floppy-disk me-1"></i>Save Changes</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Delete Confirm Modal -->
+	<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered modal-sm">
+			<div class="modal-content">
+				<div class="modal-header border-0 pb-0">
+					<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+				</div>
+				<div class="modal-body text-center px-4 pb-3">
+					<div class="text-danger mb-3"><i class="fa-solid fa-triangle-exclamation"
+							style="font-size:2.5rem;"></i></div>
+					<h5 class="fw-semibold">Delete Referral?</h5>
+					<p class="text-muted small mb-0">This action cannot be undone. The referral record will be
+						permanently removed.</p>
+					<input type="hidden" id="delete-id">
+				</div>
+				<div class="modal-footer border-0 pt-0 justify-content-center gap-2">
+					<button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Cancel</button>
+					<button type="button" class="btn btn-danger btn-sm px-4" id="confirmDeleteBtn">Delete</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Toast -->
+	<div class="toast-container position-fixed bottom-0 end-0 p-3">
+		<div id="mainToast" class="toast align-items-center border-0" role="alert" aria-live="assertive"
+			aria-atomic="true">
+			<div class="d-flex">
+				<div class="toast-body" id="toastMsg">Message</div>
+				<button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+			</div>
+		</div>
+	</div>
+
+	<script src="assets/plugins/popper.min.js"></script>
+	<script src="assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+	<script src="assets/js/app.js"></script>
+	<script>
+		// ── Sample Data ───────────────────────────────────────────
+		const defaultReferrals = [
+			{ id: 'REF001', name: 'Rahul Sharma', phone: '9876543210', email: 'rahul.sharma@gmail.com', course: 'Java Full Stack', batch: 'Weekend', qual: 'B.E. Computer', status: 'CONVERTED', date: '2026-03-01', notes: 'Interested in job placement support.' },
+			{ id: 'REF002', name: 'Priya Patil', phone: '9823456780', email: 'priya.patil@gmail.com', course: 'Data Science', batch: 'Morning', qual: 'B.Sc. Maths', status: 'INTERESTED', date: '2026-03-03', notes: 'Wants weekend demo first.' },
+			{ id: 'REF003', name: 'Aman Deshmukh', phone: '8765432190', email: 'aman.deshmukh@yahoo.com', course: 'Web Development', batch: 'Evening', qual: 'BCA', status: 'CONTACTED', date: '2026-03-05', notes: 'Called twice, pending callback.' },
+			{ id: 'REF004', name: 'Sneha Kulkarni', phone: '9012345678', email: 'sneha.k@outlook.com', course: 'Python Development', batch: 'Weekend', qual: 'BSc IT', status: 'CONVERTED', date: '2026-03-07', notes: 'Fee paid in full.' },
+			{ id: 'REF005', name: 'Vikram Singh', phone: '7890123456', email: 'vikram.s@gmail.com', course: 'Java Full Stack', batch: 'Morning', qual: 'Diploma', status: 'NEW', date: '2026-03-08', notes: 'Referred by college notice board.' },
+			{ id: 'REF006', name: 'Pooja Gupta', phone: '9988776655', email: 'pooja.g@gmail.com', course: 'Data Science', batch: 'Evening', qual: 'M.Sc.', status: 'NOT_INTERESTED', date: '2026-03-09', notes: 'Not interested on follow up.' },
+		];
+
+		function loadReferrals() {
+			try {
+				const raw = localStorage.getItem('tts_referrals');
+				if (!raw) return [...defaultReferrals];
+				const data = JSON.parse(raw);
+				return Array.isArray(data) && data.length ? data : [...defaultReferrals];
+			} catch (e) {
+				return [...defaultReferrals];
+			}
+		}
+
+		let referrals = loadReferrals();
+
+		// ── State ─────────────────────────────────────────────────
+		let filtered = [...referrals];
+		let sortCol = 'date', sortDir = 'desc';
+		let currentPage = 1;
+		let pageSize = 25;
+		let selectedDeleteId = null;
+
+		// ── Helpers ───────────────────────────────────────────────
+		function statusBadge(s) {
+			const map = { 'NEW': 'badge-new', 'CONTACTED': 'badge-contacted', 'INTERESTED': 'badge-interested', 'NOT_INTERESTED': 'badge-not-interested', 'CONVERTED': 'badge-converted' };
+			const label = (s || '').replaceAll('_', ' ');
+			const lock = s === 'CONVERTED' ? ' <i class="fa-solid fa-lock ms-1"></i>' : '';
+			return `<span class="badge-status ${map[s] || ''}">${label}${lock}</span>`;
+		}
+		function canEdit(status) {
+			return status !== 'CONVERTED';
+		}
+		function canDelete(status) {
+			return status === 'NEW';
+		}
+		function persistReferrals() {
+			try { localStorage.setItem('tts_referrals', JSON.stringify(referrals)); } catch (e) { }
+		}
+		function formatDate(d) {
+			if (!d) return '-';
+			const [y, m, dd] = d.split('-');
+			const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+			return `${dd} ${months[+m - 1]} ${y}`;
+		}
+		function showToast(msg, type = 'success') {
+			const el = document.getElementById('mainToast');
+			const msgEl = document.getElementById('toastMsg');
+			el.className = `toast align-items-center border-0 text-white bg-${type}`;
+			msgEl.innerHTML = msg;
+			new bootstrap.Toast(el, { delay: 3000 }).show();
+		}
+
+		// ── Apply Filters ─────────────────────────────────────────
+		function applyFilters() {
+			const q = document.getElementById('searchInput').value.toLowerCase();
+			const st = document.getElementById('statusFilter').value;
+			const co = document.getElementById('courseFilter').value;
+			const ba = document.getElementById('batchFilter').value;
+			filtered = referrals.filter(r => {
+				const matchQ = !q || r.name.toLowerCase().includes(q) || r.phone.includes(q) || r.course.toLowerCase().includes(q) || r.email.toLowerCase().includes(q) || r.id.toLowerCase().includes(q);
+				const matchSt = !st || r.status === st;
+				const matchCo = !co || r.course === co;
+				const matchBa = !ba || r.batch === ba;
+				return matchQ && matchSt && matchCo && matchBa;
+			});
+			sortData();
+			currentPage = 1;
+			renderTable();
+		}
+
+		// ── Sort ──────────────────────────────────────────────────
+		function sortData() {
+			filtered.sort((a, b) => {
+				let av = a[sortCol] || '', bv = b[sortCol] || '';
+				if (sortDir === 'asc') return av.localeCompare(bv);
+				return bv.localeCompare(av);
+			});
+		}
+
+		// ── Render Table ──────────────────────────────────────────
+		function renderTable() {
+			const tbody = document.getElementById('referralTableBody');
+			const noData = document.getElementById('noDataMsg');
+			const start = (currentPage - 1) * pageSize;
+			const end = start + pageSize;
+			const pageData = filtered.slice(start, end);
+
+			if (filtered.length === 0) { tbody.innerHTML = ''; noData.style.display = 'block'; }
+			else { noData.style.display = 'none'; }
+
+			tbody.innerHTML = pageData.map(r => `
+		<tr>
+			<td><span class="text-muted small fw-medium">${r.id}</span></td>
+			<td><span class="fw-semibold">${r.name}</span></td>
+			<td><a href="tel:+91${r.phone}" class="text-decoration-none">${r.phone}</a></td>
+			<td class="text-muted small">${r.email || '<span class="text-muted">—</span>'}</td>
+			<td><span class="small">${r.course}</span></td>
+			<td><span class="small">${r.batch}</span></td>
+			<td><span class="small text-muted">${r.qual || '—'}</span></td>
+			<td>${statusBadge(r.status)}</td>
+			<td><span class="small text-muted">${formatDate(r.date)}</span></td>
+			<td class="text-center">
+				<div class="action-btns d-flex justify-content-center">
+					<button class="btn btn-sm" title="View" onclick="openView('${r.id}')"><i class="fa-solid fa-eye"></i></button>
+					<button class="btn btn-sm" ${canEdit(r.status) ? '' : 'disabled'} title="${canEdit(r.status) ? 'Edit basic info' : 'Cannot edit after conversion'}" onclick="openEdit('${r.id}')"><i class="fa-solid fa-pen"></i></button>
+					<button class="btn btn-sm" ${canDelete(r.status) ? '' : 'disabled'} title="${canDelete(r.status) ? 'Delete referral' : 'Delete allowed only for NEW'}" onclick="openDelete('${r.id}')"><i class="fa-solid fa-trash"></i></button>
+				</div>
+			</td>
+		</tr>
+	`).join('');
+
+			renderPagination();
+			updateStats();
+		}
+
+		// ── Pagination ────────────────────────────────────────────
+		function renderPagination() {
+			const total = filtered.length;
+			const totalPages = Math.ceil(total / pageSize);
+			const start = Math.min((currentPage - 1) * pageSize + 1, total);
+			const end = Math.min(currentPage * pageSize, total);
+			document.getElementById('paginationInfo').textContent = total === 0 ? 'No records found' : `Showing ${start}–${end} of ${total} records`;
+
+			const ul = document.getElementById('paginationControls');
+			let html = '';
+			html += `<li class="page-item ${currentPage === 1 ? 'disabled' : ''}"><a class="page-link" href="#" onclick="changePage(${currentPage - 1});return false;">Prev</a></li>`;
+			const range = 2;
+			for (let i = 1; i <= totalPages; i++) {
+				if (i === 1 || i === totalPages || (i >= currentPage - range && i <= currentPage + range)) {
+					html += `<li class="page-item ${i === currentPage ? 'active' : ''}"><a class="page-link" href="#" onclick="changePage(${i});return false;">${i}</a></li>`;
+				} else if (i === currentPage - range - 1 || i === currentPage + range + 1) {
+					html += `<li class="page-item disabled"><a class="page-link" href="#">...</a></li>`;
+				}
+			}
+			html += `<li class="page-item ${currentPage === totalPages || totalPages === 0 ? 'disabled' : ''}"><a class="page-link" href="#" onclick="changePage(${currentPage + 1});return false;">Next</a></li>`;
+			ul.innerHTML = html;
+		}
+
+		function changePage(p) {
+			const totalPages = Math.ceil(filtered.length / pageSize);
+			if (p < 1 || p > totalPages) return;
+			currentPage = p;
+			renderTable();
+		}
+
+		// ── Stats ─────────────────────────────────────────────────
+		function updateStats() {
+			document.getElementById('stat-total').textContent = referrals.length;
+			document.getElementById('stat-converted').textContent = referrals.filter(r => r.status === 'CONVERTED').length;
+			document.getElementById('stat-active').textContent = referrals.filter(r => ['NEW', 'CONTACTED', 'INTERESTED'].includes(r.status)).length;
+			document.getElementById('stat-dropped').textContent = referrals.filter(r => r.status === 'NOT_INTERESTED').length;
+		}
+
+		// ── Sort Headers ──────────────────────────────────────────
+		document.querySelectorAll('.sortable').forEach(th => {
+			th.addEventListener('click', function () {
+				const col = this.dataset.col;
+				if (sortCol === col) sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+				else { sortCol = col; sortDir = 'asc'; }
+				document.querySelectorAll('.sortable').forEach(t => { t.classList.remove('asc', 'desc'); t.querySelector('i').className = 'fa-solid fa-sort'; });
+				this.classList.add(sortDir);
+				this.querySelector('i').className = sortDir === 'asc' ? 'fa-solid fa-sort-up' : 'fa-solid fa-sort-down';
+				sortData(); renderTable();
+			});
+		});
+
+		// ── Controls ──────────────────────────────────────────────
+		document.getElementById('searchInput').addEventListener('input', applyFilters);
+		document.getElementById('statusFilter').addEventListener('change', applyFilters);
+		document.getElementById('courseFilter').addEventListener('change', applyFilters);
+		document.getElementById('batchFilter').addEventListener('change', applyFilters);
+		document.getElementById('pageSizeSelect').addEventListener('change', function () { pageSize = +this.value; currentPage = 1; renderTable(); });
+
+		// Disable type-to-search/jump inside the course dropdown (keep arrows/enter/esc/tab working)
+		document.getElementById('courseFilter').addEventListener('keydown', function (e) {
+			const allowed = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', 'Escape', 'Tab', 'Home', 'End', 'PageUp', 'PageDown']);
+			if (allowed.has(e.key)) return;
+			if (e.ctrlKey || e.altKey || e.metaKey) return;
+			if (e.key && e.key.length === 1) {
+				e.preventDefault();
+			}
+		});
+
+		// ── View ──────────────────────────────────────────────────
+		function openView(id) {
+			persistReferrals();
+			window.location.href = `referral-details.html?id=${encodeURIComponent(id)}`;
+		}
+
+		// ── Edit ──────────────────────────────────────────────────
+		function openEdit(id) {
+			const r = referrals.find(x => x.id === id);
+			if (!r) return;
+			if (!canEdit(r.status)) { showToast('<i class="fa-solid fa-lock me-2"></i>Cannot edit after conversion.', 'secondary'); return; }
+			document.getElementById('edit-id').value = r.id;
+			document.getElementById('edit-namef').value = r.name;
+			document.getElementById('edit-phonef').value = r.phone;
+			document.getElementById('edit-emailf').value = r.email;
+			document.getElementById('edit-coursef').value = r.course;
+			document.getElementById('edit-batchf').value = r.batch;
+			document.getElementById('edit-qualf').value = r.qual;
+			document.getElementById('edit-notesf').value = r.notes;
+			new bootstrap.Modal(document.getElementById('editModal')).show();
+		}
+		document.getElementById('saveEditBtn').addEventListener('click', function () {
+			const id = document.getElementById('edit-id').value;
+			const idx = referrals.findIndex(x => x.id === id);
+			if (idx < 0) return;
+			referrals[idx] = {
+				...referrals[idx],
+				name: document.getElementById('edit-namef').value,
+				phone: document.getElementById('edit-phonef').value,
+				email: document.getElementById('edit-emailf').value,
+				course: document.getElementById('edit-coursef').value,
+				batch: document.getElementById('edit-batchf').value,
+				qual: document.getElementById('edit-qualf').value,
+				notes: document.getElementById('edit-notesf').value,
+			};
+			bootstrap.Modal.getInstance(document.getElementById('editModal')).hide();
+			persistReferrals();
+			applyFilters();
+			showToast('<i class="fa-solid fa-circle-check me-2"></i>Referral updated successfully!', 'success');
+		});
+
+		// ── Delete ────────────────────────────────────────────────
+		function openDelete(id) {
+			const r = referrals.find(x => x.id === id);
+			if (!r) return;
+			if (!canDelete(r.status)) { showToast('<i class="fa-solid fa-circle-info me-2"></i>Delete allowed only for NEW status.', 'secondary'); return; }
+			selectedDeleteId = id;
+			document.getElementById('delete-id').value = id;
+			new bootstrap.Modal(document.getElementById('deleteModal')).show();
+		}
+		document.getElementById('confirmDeleteBtn').addEventListener('click', function () {
+			referrals = referrals.filter(x => x.id !== selectedDeleteId);
+			bootstrap.Modal.getInstance(document.getElementById('deleteModal')).hide();
+			persistReferrals();
+			applyFilters();
+			showToast('<i class="fa-solid fa-trash me-2"></i>Referral deleted.', 'danger');
+		});
+
+		// ── Init ──────────────────────────────────────────────────
+
+		// Support deep-links from details page
+		try {
+			const url = new URL(window.location.href);
+			const action = url.searchParams.get('action');
+			const id = url.searchParams.get('id');
+			if (action && id) {
+				setTimeout(() => {
+					if (action === 'edit') openEdit(id);
+					if (action === 'delete') openDelete(id);
+				}, 50);
+			}
+		} catch (e) { }
+
+		persistReferrals();
+		applyFilters();
+	</script>
+</body>
+
+</html>

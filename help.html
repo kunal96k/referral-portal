@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<title>Help Center | TTS College Dashboard</title>
+
+	<!-- Meta -->
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<meta name="description" content="TTS College Dashboard - Help Center">
+	<meta name="author" content="Technokraft Services LLP">
+	<link rel="shortcut icon" href="favicon.ico">
+
+	<!-- FontAwesome JS-->
+	<script defer src="assets/plugins/fontawesome/js/all.min.js"></script>
+
+	<!-- App CSS -->
+	<link id="theme-style" rel="stylesheet" href="assets/css/portal.css">
+	<link rel="stylesheet" href="assets/css/custom.css">
+
+</head>
+
+<body class="app">
+	<header class="app-header fixed-top">
+		<div class="app-header-inner">
+			<div class="container-fluid py-2">
+				<div class="app-header-content">
+					<div class="row justify-content-between align-items-center">
+
+						<div class="col-auto">
+							<a id="sidepanel-toggler" class="sidepanel-toggler d-inline-block d-xl-none" href="#">
+								<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30"
+									role="img">
+									<title>Menu</title>
+									<path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10"
+										stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path>
+								</svg>
+							</a>
+						</div><!--//col-->
+						<div class="app-search-box col">
+							<h1 class="topbar-brand mb-0">College Dashboard</h1>
+						</div><!--//app-search-box-->
+
+						<div class="app-utilities col-auto">
+							<div class="app-utility-item app-notifications-dropdown dropdown">
+								<a class="dropdown-toggle no-toggle-arrow" id="notifications-dropdown-toggle"
+									data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false"
+									title="Notifications">
+									<svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-bell icon"
+										fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+										<path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2z" />
+										<path fill-rule="evenodd"
+											d="M8 1.918l-.797.161A4.002 4.002 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4.002 4.002 0 0 0-3.203-3.92L8 1.917zM14.22 12c.223.447.481.801.78 1H1c.299-.199.557-.553.78-1C2.68 10.2 3 6.88 3 6c0-2.42 1.72-4.44 4.005-4.901a1 1 0 1 1 1.99 0A5.002 5.002 0 0 1 13 6c0 .88.32 4.2 1.22 6z" />
+									</svg>
+									<span class="icon-badge">3</span>
+								</a><!--//dropdown-toggle-->
+
+								<div class="dropdown-menu p-0" aria-labelledby="notifications-dropdown-toggle">
+									<div class="dropdown-menu-header p-3">
+										<h5 class="dropdown-menu-title mb-0">Notifications</h5>
+									</div><!--//dropdown-menu-title-->
+									<div class="dropdown-menu-content">
+										<div class="item p-3">
+											<div class="row gx-2 justify-content-between align-items-center">
+												<div class="col-auto">
+													<img class="profile-image"
+														src="assets/images/profiles/profile-1.png" alt="">
+												</div><!--//col-->
+												<div class="col">
+													<div class="info">
+														<div class="desc">Nikita Patil shared a file with you. </div>
+														<div class="meta"> 2 hrs ago</div>
+													</div>
+												</div><!--//col-->
+											</div><!--//row-->
+											<a class="link-mask" href="notifications.html"></a>
+										</div><!--//item-->
+										<div class="item p-3">
+											<div class="row gx-2 justify-content-between align-items-center">
+												<div class="col-auto">
+													<div class="app-icon-holder">
+														<svg width="1em" height="1em" viewBox="0 0 16 16"
+															class="bi bi-receipt" fill="currentColor"
+															xmlns="http://www.w3.org/2000/svg">
+															<path fill-rule="evenodd"
+																d="M1.92.506a.5.5 0 0 1 .434.14L3 1.293l.646-.647a.5.5 0 0 1 .708 0L5 1.293l.646-.647a.5.5 0 0 1 .708 0L7 1.293l.646-.647a.5.5 0 0 1 .708 0L9 1.293l.646-.647a.5.5 0 0 1 .708 0l.646.647.646-.647a.5.5 0 0 1 .708 0l.646.647.646-.647a.5.5 0 0 1 .801.13l.5 1A.5.5 0 0 1 15 2v12a.5.5 0 0 1-.053.224l-.5 1a.5.5 0 0 1-.8.13L13 14.707l-.646.647a.5.5 0 0 1-.708 0L11 14.707l-.646.647a.5.5 0 0 1-.708 0L9 14.707l-.646.647a.5.5 0 0 1-.708 0L7 14.707l-.646.647a.5.5 0 0 1-.708 0L5 14.707l-.646.647a.5.5 0 0 1-.708 0L3 14.707l-.646.647a.5.5 0 0 1-.801-.13l-.5-1A.5.5 0 0 1 1 14V2a.5.5 0 0 1 .053-.224l.5-1a.5.5 0 0 1 .367-.27zm.217 1.338L2 2.118v11.764l.137.274.51-.51a.5.5 0 0 1 .707 0l.646.647.646-.646a.5.5 0 0 1 .708 0l.646.646.646-.646a.5.5 0 0 1 .708 0l.646.646.646-.646a.5.5 0 0 1 .708 0l.646.646.646-.646a.5.5 0 0 1 .708 0l.646.646.646-.646a.5.5 0 0 1 .708 0l.509.509.137-.274V2.118l-.137-.274-.51.51a.5.5 0 0 1-.707 0L12 1.707l-.646.647a.5.5 0 0 1-.708 0L10 1.707l-.646.647a.5.5 0 0 1-.708 0L8 1.707l-.646.647a.5.5 0 0 1-.708 0L6 1.707l-.646.647a.5.5 0 0 1-.708 0L4 1.707l-.646.647a.5.5 0 0 1-.708 0l-.509-.51z" />
+															<path fill-rule="evenodd"
+																d="M3 4.5a.5.5 0 0 1 .5-.5h6a.5.5 0 1 1 0 1h-6a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h6a.5.5 0 1 1 0 1h-6a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h6a.5.5 0 1 1 0 1h-6a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5zm8-6a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 0 1h-1a.5.5 0 0 1-.5-.5z" />
+														</svg>
+													</div>
+												</div><!--//col-->
+												<div class="col">
+													<div class="info">
+														<div class="desc">You have a new invoice. Proin venenatis
+															interdum est.</div>
+														<div class="meta"> 1 day ago</div>
+													</div>
+												</div><!--//col-->
+											</div><!--//row-->
+											<a class="link-mask" href="notifications.html"></a>
+										</div><!--//item-->
+										<div class="item p-3">
+											<div class="row gx-2 justify-content-between align-items-center">
+												<div class="col-auto">
+													<div class="app-icon-holder icon-holder-mono">
+														<svg width="1em" height="1em" viewBox="0 0 16 16"
+															class="bi bi-bar-chart-line" fill="currentColor"
+															xmlns="http://www.w3.org/2000/svg">
+															<path fill-rule="evenodd"
+																d="M11 2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12h.5a.5.5 0 0 1 0 1H.5a.5.5 0 0 1 0-1H1v-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3h1V7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7h1V2zm1 12h2V2h-2v12zm-3 0V7H7v7h2zm-5 0v-3H2v3h2z" />
+														</svg>
+													</div>
+												</div><!--//col-->
+												<div class="col">
+													<div class="info">
+														<div class="desc">Your report is ready. Proin venenatis interdum
+															est.</div>
+														<div class="meta"> 3 days ago</div>
+													</div>
+												</div><!--//col-->
+											</div><!--//row-->
+											<a class="link-mask" href="notifications.html"></a>
+										</div><!--//item-->
+										<div class="item p-3">
+											<div class="row gx-2 justify-content-between align-items-center">
+												<div class="col-auto">
+													<img class="profile-image"
+														src="assets/images/profiles/profile-2.png" alt="">
+												</div><!--//col-->
+												<div class="col">
+													<div class="info">
+														<div class="desc">Kunal Patil sent you a new message.</div>
+														<div class="meta"> 7 days ago</div>
+													</div>
+												</div><!--//col-->
+											</div><!--//row-->
+											<a class="link-mask" href="notifications.html"></a>
+										</div><!--//item-->
+									</div><!--//dropdown-menu-content-->
+
+									<div class="dropdown-menu-footer p-2 text-center">
+										<a href="notifications.html">View all</a>
+									</div>
+
+								</div><!--//dropdown-menu-->
+							</div><!--//app-utility-item-->
+
+
+							<div class="app-utility-item app-user-dropdown dropdown">
+								<a class="dropdown-toggle" id="user-dropdown-toggle" data-bs-toggle="dropdown" href="#"
+									role="button" aria-expanded="false"><img src="assets/images/user.png"
+										alt="user profile"></a>
+								<ul class="dropdown-menu" aria-labelledby="user-dropdown-toggle">
+									<li><a class="dropdown-item" href="account.html">Profile Info</a></li>
+									<li><a class="dropdown-item" href="help.html">Help</a></li>
+									<li><hr class="dropdown-divider"></li>
+									<li><a class="dropdown-item" href="login.html">Logout</a></li>
+								</ul>
+							</div><!--//app-user-dropdown-->
+						</div><!--//app-utilities-->
+					</div><!--//row-->
+				</div><!--//app-header-content-->
+			</div><!--//container-fluid-->
+		</div><!--//app-header-inner-->
+		<div id="app-sidepanel" class="app-sidepanel">
+			<div id="sidepanel-drop" class="sidepanel-drop"></div>
+			<div class="sidepanel-inner d-flex flex-column">
+				<a href="#" id="sidepanel-close" class="sidepanel-close d-xl-none">&times;</a>
+
+				<div class="app-user-info px-4 my-4 border-bottom pb-3">
+					<div class="d-flex align-items-center">
+						<img class="profile-image rounded-circle me-3" src="assets/images/user.png" alt=""
+							style="width: 40px; height: 40px;">
+						<div class="user-details">
+							<div class="user-name fw-bold small">Kunal Patil</div>
+							<div class="user-role text-muted" style="font-size: 0.75rem;">College Partner</div>
+						</div>
+					</div>
+					<a href="account.html"
+						class="profile-shortcut d-block mt-2 small text-link text-decoration-none">View
+						Profile</a>
+				</div><!--//app-user-info-->
+
+				<nav id="app-nav-main" class="app-nav app-nav-main flex-grow-1">
+					<ul class="app-menu list-unstyled accordion" id="menu-accordion">
+
+						<li class="nav-header small text-uppercase text-muted px-4 mb-2 mt-3">MAIN</li>
+
+						<li class="nav-item">
+							<a class="nav-link" href="index.html">
+								<span class="nav-icon"><i class="fa-solid fa-house"></i></span>
+								<span class="nav-link-text">Overview</span>
+							</a>
+						</li>
+
+						<li class="nav-item has-submenu">
+							<a class="nav-link submenu-toggle" href="#" data-bs-toggle="collapse"
+								data-bs-target="#submenu-referrals" aria-expanded="false"
+								aria-controls="submenu-referrals">
+								<span class="nav-icon"><i class="fa-solid fa-users"></i></span>
+								<span class="nav-link-text">Referrals</span>
+								<span class="submenu-arrow"><i class="fa-solid fa-chevron-down small"></i></span>
+							</a>
+							<div id="submenu-referrals" class="collapse submenu" data-bs-parent="#menu-accordion">
+								<ul class="submenu-list list-unstyled">
+									<li class="submenu-item"><a class="submenu-link" href="add-referral.html">Add Referral</a></li>
+									<li class="submenu-item"><a class="submenu-link" href="orders.html">My Referrals</a>
+									</li>
+								</ul>
+							</div>
+						</li>
+
+						
+						<li class="nav-item">
+							<a class="nav-link" href="courses.html">
+								<span class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+								<span class="nav-link-text">Courses</span>
+							</a>
+						</li>
+						<li class="nav-header small text-uppercase text-muted px-4 mb-2 mt-3">BUSINESS</li>
+
+						<li class="nav-item">
+							<a class="nav-link" href="offers.html">
+								<span class="nav-icon"><i class="fa-solid fa-gift text-warning"></i></span>
+								<span class="nav-link-text">Offers</span>
+								<span class="ms-2 badge bg-orange">New</span>
+							</a>
+						</li>
+
+						<li class="nav-item">
+							<a class="nav-link" href="earnings.html">
+								<span class="nav-icon"><i class="fa-solid fa-indian-rupee-sign text-success"></i></span>
+								<span class="nav-link-text">Earnings</span>
+							</a>
+						</li>
+
+						<li class="nav-item">
+							<a class="nav-link" href="payments.html">
+								<span class="nav-icon"><i class="fa-solid fa-receipt"></i></span>
+								<span class="nav-link-text">Payments</span>
+							</a>
+						</li>
+
+						<li class="nav-header small text-uppercase text-muted px-4 mb-2 mt-3">SUPPORT</li>
+
+						<li class="nav-item">
+							<a class="nav-link" href="notifications.html">
+								<span class="nav-icon"><i class="fa-solid fa-bell text-danger"></i></span>
+								<span class="nav-link-text">Notifications</span>
+								<span class="ms-2 badge bg-danger">3</span>
+							</a>
+						</li>
+
+						<li class="nav-item has-submenu">
+							<a class="nav-link submenu-toggle" href="#" data-bs-toggle="collapse"
+								data-bs-target="#submenu-reports" aria-expanded="false" aria-controls="submenu-reports">
+								<span class="nav-icon"><i class="fa-solid fa-chart-line"></i></span>
+								<span class="nav-link-text">Reports</span>
+								<span class="submenu-arrow"><i class="fa-solid fa-chevron-down small"></i></span>
+							</a>
+							<div id="submenu-reports" class="collapse submenu" data-bs-parent="#menu-accordion">
+								<ul class="submenu-list list-unstyled">
+									<li class="submenu-item"><a class="submenu-link" href="charts.html">Monthly
+											Performance</a></li>
+									<li class="submenu-item"><a class="submenu-link" href="charts.html">Conversion Analytics</a></li>
+								</ul>
+							</div>
+						</li>
+
+					</ul><!--//app-menu-->
+				</nav><!--//app-nav-->
+
+				<div class="app-sidepanel-footer border-top pt-2">
+					<nav class="app-nav app-nav-footer">
+						<ul class="app-menu footer-menu list-unstyled">
+							<li class="nav-item">
+								<a class="nav-link" href="#"
+									onclick="if(confirm('Are you sure you want to logout?')) window.location.href='login.html';">
+									<span class="nav-icon"><i class="fa-solid fa-right-from-bracket"></i></span>
+									<span class="nav-link-text">Logout</span>
+								</a>
+							</li>
+						</ul>
+					</nav>
+				</div><!--//app-sidepanel-footer-->
+
+
+			</div><!--//sidepanel-inner-->
+		</div><!--//app-sidepanel-->
+	</header><!--//app-header-->
+
+	<div class="app-wrapper">
+
+		<div class="app-content pt-3 p-md-3 p-lg-4">
+			<div class="container-xl">
+
+				<!-- Page Header -->
+				<div class="row g-3 mb-4 align-items-center">
+					<div class="col">
+						<nav aria-label="breadcrumb">
+							<ol class="breadcrumb mb-1">
+								<li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+								<li class="breadcrumb-item active">Help Center</li>
+							</ol>
+						</nav>
+						<h1 class="app-page-title mb-0"><i class="fa-solid fa-circle-question me-2 text-primary"></i>Help Center</h1>
+					</div>
+				</div>
+
+				<!-- Welcome Banner -->
+				<div class="app-card alert alert-dismissible shadow-sm mb-4 border-left-decoration" role="alert">
+					<div class="inner">
+						<div class="app-card-body p-3 p-lg-4">
+							<h3 class="mb-2"><i class="fa-solid fa-hands-helping me-2"></i>How can we help you?</h3>
+							<div class="text-muted mb-0">Browse the frequently asked questions below or contact our support team directly.</div>
+							<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+						</div>
+					</div>
+				</div>
+
+				<!-- FAQ: Referrals -->
+				<div class="app-card app-card-accordion shadow-sm mb-4">
+					<div class="app-card-header p-3">
+						<div class="d-flex align-items-center gap-2">
+							<i class="fa-solid fa-users text-primary"></i>
+							<h4 class="app-card-title mb-0">Referrals</h4>
+						</div>
+					</div><!--//app-card-header-->
+					<div class="app-card-body p-4 pt-0">
+						<div id="faq-referrals" class="faq-accordion accordion">
+
+							<div class="accordion-item">
+								<h2 class="accordion-header" id="ref-heading-1">
+									<button class="accordion-button btn btn-link collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ref-1" aria-expanded="false" aria-controls="ref-1">
+										How do I add a new referral?
+									</button>
+								</h2>
+								<div id="ref-1" class="accordion-collapse collapse border-0" aria-labelledby="ref-heading-1">
+									<div class="accordion-body text-start">
+										Go to <strong>Referrals → Add Referral</strong> from the sidebar. Fill in the student's name, phone number, and the course they're interested in. Click <em>Submit Referral</em> to complete the process. The referral will appear in <strong>My Referrals</strong> with a status of <em>NEW</em>.
+									</div>
+								</div>
+							</div>
+
+							<div class="accordion-item">
+								<h2 class="accordion-header" id="ref-heading-2">
+									<button class="accordion-button btn btn-link collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ref-2" aria-expanded="false" aria-controls="ref-2">
+										What does each referral status mean?
+									</button>
+								</h2>
+								<div id="ref-2" class="accordion-collapse collapse border-0" aria-labelledby="ref-heading-2">
+									<div class="accordion-body text-start">
+										<ul class="mb-0">
+											<li><strong>NEW</strong> – The referral has been submitted and is awaiting contact.</li>
+											<li><strong>CONTACTED</strong> – Our counselor has reached out to the student.</li>
+											<li><strong>INTERESTED</strong> – The student has shown interest in enrolling.</li>
+											<li><strong>CONVERTED</strong> – The student has enrolled and your commission is being processed.</li>
+											<li><strong>NOT INTERESTED</strong> – The student declined after follow-up.</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+
+							<div class="accordion-item">
+								<h2 class="accordion-header" id="ref-heading-3">
+									<button class="accordion-button btn btn-link collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ref-3" aria-expanded="false" aria-controls="ref-3">
+										Can I edit or delete a referral after submitting?
+									</button>
+								</h2>
+								<div id="ref-3" class="accordion-collapse collapse border-0" aria-labelledby="ref-heading-3">
+									<div class="accordion-body text-start">
+										You can <strong>edit</strong> a referral's basic info (name, phone, email, course, batch) as long as the status is not <em>CONVERTED</em>. You can only <strong>delete</strong> a referral when its status is <em>NEW</em>. Once a referral is converted, it is locked and no changes can be made.
+									</div>
+								</div>
+							</div>
+
+							<div class="accordion-item">
+								<h2 class="accordion-header" id="ref-heading-4">
+									<button class="accordion-button btn btn-link collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ref-4" aria-expanded="false" aria-controls="ref-4">
+										Why can't I submit a referral with an existing phone number?
+									</button>
+								</h2>
+								<div id="ref-4" class="accordion-collapse collapse border-0" aria-labelledby="ref-heading-4">
+									<div class="accordion-body text-start">
+										Each student's phone number must be unique in the system to avoid duplicate referral records. If a phone number already exists, a duplicate alert is shown. Please verify the number and try with a unique contact.
+									</div>
+								</div>
+							</div>
+
+						</div><!--//faq-referrals-->
+					</div><!--//app-card-body-->
+				</div><!--//app-card-->
+
+				<!-- FAQ: Earnings -->
+				<div class="app-card app-card-accordion shadow-sm mb-4">
+					<div class="app-card-header p-3">
+						<div class="d-flex align-items-center gap-2">
+							<i class="fa-solid fa-indian-rupee-sign text-success"></i>
+							<h4 class="app-card-title mb-0">Earnings</h4>
+						</div>
+					</div><!--//app-card-header-->
+					<div class="app-card-body p-4 pt-0">
+						<div id="faq-earnings" class="faq-accordion accordion">
+
+							<div class="accordion-item">
+								<h2 class="accordion-header" id="earn-heading-1">
+									<button class="accordion-button btn btn-link collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#earn-1" aria-expanded="false" aria-controls="earn-1">
+										How is my commission calculated?
+									</button>
+								</h2>
+								<div id="earn-1" class="accordion-collapse collapse border-0" aria-labelledby="earn-heading-1">
+									<div class="accordion-body text-start">
+										Your commission is calculated as: <code>Commission = Course Fee × Commission %</code>. For example, if the course fee is ₹20,000 and the commission rate is 10%, you will earn ₹2,000 per converted student. Commission percentages are set by the admin and may vary by course.
+									</div>
+								</div>
+							</div>
+
+							<div class="accordion-item">
+								<h2 class="accordion-header" id="earn-heading-2">
+									<button class="accordion-button btn btn-link collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#earn-2" aria-expanded="false" aria-controls="earn-2">
+										When do earnings appear in my dashboard?
+									</button>
+								</h2>
+								<div id="earn-2" class="accordion-collapse collapse border-0" aria-labelledby="earn-heading-2">
+									<div class="accordion-body text-start">
+										Earnings appear automatically in your <strong>Earnings</strong> page as soon as a referral's status is updated to <em>CONVERTED</em>. The payment status will initially be <em>Pending</em> until the admin processes the payment.
+									</div>
+								</div>
+							</div>
+
+							<div class="accordion-item">
+								<h2 class="accordion-header" id="earn-heading-3">
+									<button class="accordion-button btn btn-link collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#earn-3" aria-expanded="false" aria-controls="earn-3">
+										Can I view earnings by month or course?
+									</button>
+								</h2>
+								<div id="earn-3" class="accordion-collapse collapse border-0" aria-labelledby="earn-heading-3">
+									<div class="accordion-body text-start">
+										Yes! In the <strong>Earnings</strong> section, you can filter by date range and course. The earnings trend chart and course-wise earnings chart provide a graphical overview of your earnings performance over time.
+									</div>
+								</div>
+							</div>
+
+						</div><!--//faq-earnings-->
+					</div>
+				</div><!--//app-card-->
+
+				<!-- FAQ: Payments -->
+				<div class="app-card app-card-accordion shadow-sm mb-4">
+					<div class="app-card-header p-3">
+						<div class="d-flex align-items-center gap-2">
+							<i class="fa-solid fa-receipt text-primary"></i>
+							<h4 class="app-card-title mb-0">Payments</h4>
+						</div>
+					</div><!--//app-card-header-->
+					<div class="app-card-body p-4 pt-0">
+						<div id="faq-payments" class="faq-accordion accordion">
+
+							<div class="accordion-item">
+								<h2 class="accordion-header" id="pay-heading-1">
+									<button class="accordion-button btn btn-link collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pay-1" aria-expanded="false" aria-controls="pay-1">
+										How do I receive my payment?
+									</button>
+								</h2>
+								<div id="pay-1" class="accordion-collapse collapse border-0" aria-labelledby="pay-heading-1">
+									<div class="accordion-body text-start">
+										Payments are processed by the TTS admin and sent directly to the bank account or UPI ID registered in your <strong>Account → Bank Details</strong>. Please ensure your bank details are accurate and up to date.
+									</div>
+								</div>
+							</div>
+
+							<div class="accordion-item">
+								<h2 class="accordion-header" id="pay-heading-2">
+									<button class="accordion-button btn btn-link collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pay-2" aria-expanded="false" aria-controls="pay-2">
+										What does "Processing" status mean in Payments?
+									</button>
+								</h2>
+								<div id="pay-2" class="accordion-collapse collapse border-0" aria-labelledby="pay-heading-2">
+									<div class="accordion-body text-start">
+										<em>Processing</em> means the admin has initiated the payment transfer but it has not yet fully settled. Once the transaction is confirmed, the status will change to <em>Paid</em>.
+									</div>
+								</div>
+							</div>
+
+							<div class="accordion-item">
+								<h2 class="accordion-header" id="pay-heading-3">
+									<button class="accordion-button btn btn-link collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#pay-3" aria-expanded="false" aria-controls="pay-3">
+										How long does it take to receive payment after conversion?
+									</button>
+								</h2>
+								<div id="pay-3" class="accordion-collapse collapse border-0" aria-labelledby="pay-heading-3">
+									<div class="accordion-body text-start">
+										Payment timelines vary and are managed by the TTS admin. Typically, payments are processed within 7–15 business days after a referral is confirmed as converted. If you have a concern, please contact our support team.
+									</div>
+								</div>
+							</div>
+
+						</div><!--//faq-payments-->
+					</div>
+				</div><!--//app-card-->
+
+				<!-- FAQ: Account -->
+				<div class="app-card app-card-accordion shadow-sm mb-4">
+					<div class="app-card-header p-3">
+						<div class="d-flex align-items-center gap-2">
+							<i class="fa-solid fa-user-circle text-muted"></i>
+							<h4 class="app-card-title mb-0">Account & Profile</h4>
+						</div>
+					</div><!--//app-card-header-->
+					<div class="app-card-body p-4 pt-0">
+						<div id="faq-account" class="faq-accordion accordion">
+
+							<div class="accordion-item">
+								<h2 class="accordion-header" id="acc-heading-1">
+									<button class="accordion-button btn btn-link collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#acc-1" aria-expanded="false" aria-controls="acc-1">
+										How do I update my bank details?
+									</button>
+								</h2>
+								<div id="acc-1" class="accordion-collapse collapse border-0" aria-labelledby="acc-heading-1">
+									<div class="accordion-body text-start">
+										Go to <strong>Account</strong> from the user menu (top right). Click <em>Manage Bank Details</em> or click <em>Edit</em> next to any field like IFSC Code, UPI ID, etc. Make your changes and click <em>Save Changes</em>.
+									</div>
+								</div>
+							</div>
+
+							<div class="accordion-item">
+								<h2 class="accordion-header" id="acc-heading-2">
+									<button class="accordion-button btn btn-link collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#acc-2" aria-expanded="false" aria-controls="acc-2">
+										How do I update my profile information?
+									</button>
+								</h2>
+								<div id="acc-2" class="accordion-collapse collapse border-0" aria-labelledby="acc-heading-2">
+									<div class="accordion-body text-start">
+										Navigate to <strong>Account</strong> from the top-right dropdown and click <em>Manage Profile</em>. You can update your Name, Email, Location, and Profile Photo from there.
+									</div>
+								</div>
+							</div>
+
+							<div class="accordion-item">
+								<h2 class="accordion-header" id="acc-heading-3">
+									<button class="accordion-button btn btn-link collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#acc-3" aria-expanded="false" aria-controls="acc-3">
+										What should I do if I forget my login password?
+									</button>
+								</h2>
+								<div id="acc-3" class="accordion-collapse collapse border-0" aria-labelledby="acc-heading-3">
+									<div class="accordion-body text-start">
+										On the login page, click <strong>Forgot Password?</strong> and enter your registered email address. You will receive a link to reset your password. If you face any issues, contact our support team directly.
+									</div>
+								</div>
+							</div>
+
+						</div><!--//faq-account-->
+					</div>
+				</div><!--//app-card-->
+
+				<!-- Contact Cards -->
+				<div class="row g-4 mb-4">
+					<div class="col-12 col-md-6">
+						<div class="app-card app-card-basic d-flex flex-column align-items-start shadow-sm">
+							<div class="app-card-header p-3 border-bottom-0">
+								<div class="row align-items-center gx-3">
+									<div class="col-auto">
+										<div class="app-icon-holder">
+											<i class="fa-solid fa-headset"></i>
+										</div><!--//icon-holder-->
+									</div><!--//col-->
+									<div class="col-auto">
+										<h4 class="app-card-title">Need more help?</h4>
+									</div><!--//col-->
+								</div><!--//row-->
+							</div><!--//app-card-header-->
+							<div class="app-card-body px-4">
+								<div class="intro mb-3">Our support team is available Monday–Saturday, 9 AM to 6 PM to assist you with any queries.</div>
+								<ul class="list-unstyled">
+									<li><strong>Tel:</strong> +91 9876 543 210</li>
+									<li><strong>Email:</strong> <a href="mailto:support@tts.net.in">support@tts.net.in</a></li>
+								</ul>
+							</div><!--//app-card-body-->
+							<div class="app-card-footer p-4 mt-auto">
+								<a class="btn app-btn-secondary" href="notifications.html">View Notifications</a>
+							</div><!--//app-card-footer-->
+						</div><!--//app-card-->
+					</div><!--//col-->
+					<div class="col-12 col-md-6">
+						<div class="app-card app-card-basic d-flex flex-column align-items-start shadow-sm">
+							<div class="app-card-header p-3 border-bottom-0">
+								<div class="row align-items-center gx-3">
+									<div class="col-auto">
+										<div class="app-icon-holder">
+											<i class="fa-solid fa-user-plus"></i>
+										</div><!--//icon-holder-->
+									</div><!--//col-->
+									<div class="col-auto">
+										<h4 class="app-card-title">Ready to refer a student?</h4>
+									</div><!--//col-->
+								</div><!--//row-->
+							</div><!--//app-card-header-->
+							<div class="app-card-body px-4">
+								<div class="intro mb-3">Submit a new referral in just a few steps and start earning commission when your referrals get enrolled.</div>
+								<ul class="list-unstyled">
+									<li><i class="fa-solid fa-check text-success me-2"></i>Quick form submission</li>
+									<li><i class="fa-solid fa-check text-success me-2"></i>Track real-time status</li>
+									<li><i class="fa-solid fa-check text-success me-2"></i>Earn on every conversion</li>
+								</ul>
+							</div><!--//app-card-body-->
+							<div class="app-card-footer p-4 mt-auto">
+								<a class="btn app-btn-primary" href="add-referral.html"><i class="fa-solid fa-plus me-2"></i>Add New Referral</a>
+							</div><!--//app-card-footer-->
+						</div><!--//app-card-->
+					</div><!--//col-->
+				</div><!--//row-->
+
+			</div><!--//container-fluid-->
+		</div><!--//app-content-->
+
+		<footer class="app-footer">
+			<div class="container text-center py-3">
+				<!-- Design by Technokraft Services LLP -->
+				<small class="copyright">Design by <a class="app-link" href="https://www.technokraftservices.com/"
+						target="_blank" rel="noopener noreferrer">Technokraft Services LLP</a> | <a class="app-link"
+						href="https://tts.net.in/" target="_blank" rel="noopener noreferrer">TechnoKraft Training &
+						Solution Pvt. Ltd.</a></small>
+
+
+			</div>
+		</footer><!--//app-footer-->
+
+	</div><!--//app-wrapper-->
+
+
+	<!-- Javascript -->
+	<script src="assets/plugins/popper.min.js"></script>
+	<script src="assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+
+	<!-- Page Specific JS -->
+	<script src="assets/js/app.js"></script>
+
+</body>
+
+</html>

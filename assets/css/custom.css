@@ -1,0 +1,180 @@
+:root,
+[data-bs-theme=light] {
+    --bs-primary: #d92525;
+    --bs-primary-rgb: 217, 37, 37
+}
+
+:root,
+[data-bs-theme=light] {
+    --bs-success: #d92525;
+    --bs-success-rgb: 217, 37, 37
+}
+
+a {
+    color: #d92525
+}
+
+a:hover {
+    color: #b91f1f
+}
+
+a.app-link:hover {
+    color: #d92525;
+    text-decoration-color: rgba(217, 37, 37, .8)
+}
+
+.app-btn-primary {
+    background: #d92525;
+    border-color: #d92525
+}
+
+.app-btn-primary:hover,
+.app-btn-primary:active {
+    background: #c61f1f;
+    border-color: #c61f1f
+}
+
+.app-btn-secondary:hover {
+    color: #d92525;
+    border-color: #d92525
+}
+
+.app-nav-tabs .nav-link.active {
+    color: #d92525;
+    border-bottom-color: #d92525
+}
+
+.app-nav-tabs .nav-link:hover {
+    color: #d92525
+}
+
+.app-card-accordion .faq-accordion .accordion-button {
+    color: #d92525
+}
+
+.app-sidepanel .app-nav .nav-link:hover {
+    color: #d92525
+}
+
+.app-sidepanel .app-nav .nav-link.active {
+    color: #d92525;
+    background: rgba(217, 37, 37, .08);
+    border-left-color: #d92525
+}
+
+.app-sidepanel .app-nav .submenu-link.active {
+    color: #d92525
+}
+
+.app-sidepanel .app-nav .submenu-link.active:before {
+    background-color: #d92525
+}
+
+/* Dashboard Color Coding Stats */
+.border-left-blue {
+    border-left: 4px solid #0d6efd !important;
+}
+
+.border-left-green {
+    border-left: 4px solid #198754 !important;
+}
+
+.border-left-orange {
+    border-left: 4px solid #fd7e14 !important;
+}
+
+.border-left-gray {
+    border-left: 4px solid #6c757d !important;
+}
+
+.border-left-success {
+    border-left: 4px solid #15a362 !important;
+}
+
+.stats-blue {
+    color: #0d6efd !important;
+}
+
+.stats-green {
+    color: #198754 !important;
+}
+
+.stats-orange {
+    color: #fd7e14 !important;
+}
+
+/* General utility to allow non-red text-success if needed */
+.text-success.force-green {
+    color: #198754 !important;
+}
+
+.text-danger.force-red {
+    color: #d26d69 !important;
+}
+
+a {
+    text-decoration: none;
+}
+
+.bg-orange {
+    background-color: #fd7e14 !important;
+    color: #fff !important;
+}
+
+.topbar-brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #252930;
+    letter-spacing: 0.5px;
+}
+
+.topbar-brand span {
+    color: #d92525;
+}
+
+/* Password Toggle */
+.password-field-container {
+    position: relative;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #7d828c;
+    z-index: 10;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.password-toggle:hover {
+    color: #252930;
+}
+
+/* Custom Scrollbar styled as thin light gray */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #d6d9e0;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #c2c6cf;
+}
+
+/* Firefox Scrollbar Support */
+html * {
+    scrollbar-width: thin;
+    scrollbar-color: #d6d9e0 transparent;
+}

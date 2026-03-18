@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<title>Offers & Promotions | TTS College Dashboard</title>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="TTS College Dashboard - Exclusive Offers & Promotions">
+	<link rel="shortcut icon" href="favicon.ico">
+	<script defer src="assets/plugins/fontawesome/js/all.min.js"></script>
+	<link id="theme-style" rel="stylesheet" href="assets/css/portal.css">
+	<link rel="stylesheet" href="assets/css/custom.css">
+	<style>
+		/* ── Offers page custom styles ── */
+		:root {
+			--offers-purple: #6c5ce7;
+			--offers-blue: #0984e3;
+			--offers-teal: #00b894;
+			--offers-amber: #f39c12;
+			--offers-rose: #d63031;
+			--card-radius: 14px;
+		}
+
+		/* Hero Banner */
+		.offers-hero {
+			background: linear-gradient(135deg, #1a1f36 0%, #2d3561 50%, #1a1f36 100%);
+			border-radius: var(--card-radius);
+			padding: 2rem 2.5rem;
+			color: #fff;
+			position: relative;
+			overflow: hidden;
+			margin-bottom: 1.75rem;
+		}
+
+		.offers-hero::before {
+			content: "";
+			position: absolute;
+			top: -60px;
+			right: -60px;
+			width: 260px;
+			height: 260px;
+			border-radius: 50%;
+			background: rgba(108, 92, 231, 0.18);
+		}
+
+		.offers-hero::after {
+			content: "";
+			position: absolute;
+			bottom: -80px;
+			left: 30%;
+			width: 200px;
+			height: 200px;
+			border-radius: 50%;
+			background: rgba(0, 184, 148, 0.12);
+		}
+
+		.offers-hero-title {
+			font-size: 1.6rem;
+			font-weight: 700;
+			margin-bottom: .35rem;
+		}
+
+		.offers-hero-sub {
+			font-size: .93rem;
+			opacity: .78;
+		}
+
+		.hero-countdown {
+			display: flex;
+			gap: .75rem;
+			margin-top: 1.25rem;
+			flex-wrap: wrap;
+		}
+
+		.cdown-unit {
+			background: rgba(255, 255, 255, 0.1);
+			border: 1px solid rgba(255, 255, 255, 0.15);
+			border-radius: 8px;
+			padding: .45rem .85rem;
+			text-align: center;
+			min-width: 58px;
+			backdrop-filter: blur(4px);
+		}
+
+		.cdown-val {
+			font-size: 1.5rem;
+			font-weight: 700;
+			line-height: 1;
+			display: block;
+		}
+
+		.cdown-lbl {
+			font-size: .65rem;
+			opacity: .65;
+			text-transform: uppercase;
+			letter-spacing: .06em;
+		}
+
+		/* Tab Nav */
+		.offers-tabs {
+			border-bottom: 2px solid #e7eaf0;
+			margin-bottom: 1.75rem;
+		}
+
+		.offers-tabs .nav-link {
+			color: #6c757d;
+			font-weight: 500;
+			font-size: .88rem;
+			border: none;
+			padding: .65rem 1.25rem;
+			border-bottom: 2px solid transparent;
+			margin-bottom: -2px;
+			border-radius: 0;
+			background: none;
+			transition: all .2s;
+		}
+
+		.offers-tabs .nav-link:hover {
+			color: var(--offers-purple);
+		}
+
+		.offers-tabs .nav-link.active {
+			color: var(--offers-purple);
+			border-bottom-color: var(--offers-purple);
+			font-weight: 600;
+		}
+
+		.offers-tabs .tab-count {
+			display: inline-block;
+			background: #f0effe;
+			color: var(--offers-purple);
+			border-radius: 20px;
+			padding: .05rem .45rem;
+			font-size: .72rem;
+			font-weight: 700;
+			margin-left: .35rem;
+		}
+
+		/* Offer Badge */
+		.offer-badge {
+			display: inline-flex;
+			align-items: center;
+			gap: .3rem;
+			font-size: .7rem;
+			font-weight: 700;
+			border-radius: 20px;
+			padding: .2rem .65rem;
+			text-transform: uppercase;
+			letter-spacing: .05em;
+		}
+
+		.badge-featured {
+			background: #fff8e6;
+			color: #b8860b;
+			border: 1px solid #f5d87e;
+		}
+
+		.badge-trending {
+			background: #f0effe;
+			color: #6c5ce7;
+			border: 1px solid #c4b5fd;
+		}
+
+		.badge-limited {
+			background: #fff0f0;
+			color: #d63031;
+			border: 1px solid #ffb3b3;
+		}
+
+		.badge-new {
+			background: #e8f5e9;
+			color: #2e7d32;
+			border: 1px solid #a5d6a7;
+		}
+
+		.badge-bestvalue {
+			background: #e3f2fd;
+			color: #1565c0;
+			border: 1px solid #90caf9;
+		}
+
+		/* Offer Card */
+		.offer-card {
+			background: #fff;
+			border-radius: var(--card-radius);
+			box-shadow: 0 2px 16px rgba(26, 31, 54, 0.08);
+			border: 1px solid #eef0f6;
+			overflow: hidden;
+			display: flex;
+			flex-direction: column;
+			transition: transform .22s ease, box-shadow .22s ease;
+		}
+
+		.offer-card:hover {
+			box-shadow: 0 8px 32px rgba(108, 92, 231, 0.13);
+		}
+
+		.offer-card-accent {
+			height: 4px;
+			width: 100%;
+		}
+
+		.offer-card-body {
+			padding: 1.35rem 1.5rem;
+			flex: 1;
+		}
+
+		.offer-card-footer {
+			padding: .9rem 1.5rem;
+			background: #f8f9fc;
+			border-top: 1px solid #eef0f6;
+		}
+
+		.course-icon {
+			width: 44px;
+			height: 44px;
+			border-radius: 10px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 1.2rem;
+			margin-bottom: .85rem;
+		}
+
+		.offer-course-name {
+			font-size: 1rem;
+			font-weight: 700;
+			color: #1a1f36;
+			margin-bottom: .2rem;
+		}
+
+		.offer-course-meta {
+			font-size: .78rem;
+			color: #6c757d;
+			margin-bottom: 1rem;
+		}
+
+		.price-original {
+			font-size: .85rem;
+			color: #adb5bd;
+			text-decoration: line-through;
+		}
+
+		.price-discounted {
+			font-size: 1.55rem;
+			font-weight: 700;
+			color: #1a1f36;
+			line-height: 1.1;
+		}
+
+		.price-savings {
+			display: inline-block;
+			background: #e8f5e9;
+			color: #2e7d32;
+			border-radius: 6px;
+			font-size: .75rem;
+			font-weight: 600;
+			padding: .15rem .55rem;
+			margin-top: .25rem;
+		}
+
+		.offer-features {
+			list-style: none;
+			padding: 0;
+			margin: 1rem 0 0;
+		}
+
+		.offer-features li {
+			font-size: .8rem;
+			color: #495057;
+			display: flex;
+			align-items: center;
+			gap: .5rem;
+			padding: .22rem 0;
+		}
+
+		.offer-features li i {
+			color: var(--offers-teal);
+			font-size: .75rem;
+		}
+
+		.validity-chip {
+			display: inline-flex;
+			align-items: center;
+			gap: .3rem;
+			font-size: .73rem;
+			color: #6c757d;
+			margin-top: .85rem;
+		}
+
+		.validity-chip i {
+			color: var(--offers-amber);
+		}
+
+		/* Progress bar for referral cards */
+		.ref-progress-wrap {
+			margin: .75rem 0;
+		}
+
+		.ref-progress-label {
+			display: flex;
+			justify-content: space-between;
+			font-size: .75rem;
+			color: #6c757d;
+			margin-bottom: .3rem;
+		}
+
+		.ref-progress-bar {
+			height: 8px;
+			border-radius: 99px;
+			background: #e9ecef;
+			overflow: hidden;
+		}
+
+		.ref-progress-fill {
+			height: 100%;
+			border-radius: 99px;
+			background: linear-gradient(90deg, var(--offers-purple), #a678f5);
+			transition: width .6s ease;
+		}
+
+		/* Placement Card */
+		.placement-feature-row {
+			display: flex;
+			align-items: flex-start;
+			gap: .85rem;
+			padding: .85rem .75rem;
+			border-radius: 10px;
+			background: #f8f9fc;
+			border: 1px solid #eef0f6;
+			margin-bottom: .75rem;
+			transition: background .2s;
+		}
+
+		.placement-feature-row:hover {
+			background: #f0effe;
+		}
+
+		.placement-icon {
+			width: 40px;
+			height: 40px;
+			min-width: 40px;
+			border-radius: 10px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 1rem;
+		}
+
+		.placement-title {
+			font-size: .88rem;
+			font-weight: 600;
+			color: #1a1f36;
+			margin-bottom: .12rem;
+		}
+
+		.placement-desc {
+			font-size: .77rem;
+			color: #6c757d;
+		}
+
+		/* Stats ribbon */
+		.stats-ribbon {
+			background: #fff;
+			border-radius: var(--card-radius);
+			box-shadow: 0 2px 12px rgba(26, 31, 54, 0.07);
+			border: 1px solid #eef0f6;
+			margin-bottom: 1.75rem;
+		}
+
+		.stats-ribbon .stat-item {
+			padding: 1rem 1.5rem;
+			border-right: 1px solid #eef0f6;
+		}
+
+		.stats-ribbon .stat-item:last-child {
+			border-right: none;
+		}
+
+		.stat-val {
+			font-size: 1.45rem;
+			font-weight: 700;
+			color: #1a1f36;
+		}
+
+		.stat-lbl {
+			font-size: .75rem;
+			color: #6c757d;
+			margin-top: .1rem;
+		}
+
+		/* CTA Button */
+		.btn-offer-primary {
+			background: linear-gradient(135deg, var(--offers-purple), #a678f5);
+			color: #fff;
+			border: none;
+			border-radius: 8px;
+			padding: .55rem 1.25rem;
+			font-size: .84rem;
+			font-weight: 600;
+			width: 100%;
+			transition: opacity .2s, transform .15s;
+		}
+
+		.btn-offer-primary:hover {
+			opacity: .9;
+			color: #fff;
+		}
+
+		.btn-offer-outline {
+			background: transparent;
+			border: 1.5px solid var(--offers-purple);
+			color: var(--offers-purple);
+			border-radius: 8px;
+			padding: .55rem 1.25rem;
+			font-size: .84rem;
+			font-weight: 600;
+			width: 100%;
+			transition: all .2s;
+		}
+
+		.btn-offer-outline:hover {
+			background: var(--offers-purple);
+			color: #fff;
+		}
+
+		.section-heading {
+			font-size: 1rem;
+			font-weight: 700;
+			color: #1a1f36;
+			margin-bottom: 1.25rem;
+			display: flex;
+			align-items: center;
+			gap: .5rem;
+		}
+
+		.section-heading i {
+			color: var(--offers-purple);
+		}
+	</style>
+</head>
+
+<body class="app">
+	<header class="app-header fixed-top">
+		<div class="app-header-inner">
+			<div class="container-fluid py-2">
+				<div class="app-header-content">
+					<div class="row justify-content-between align-items-center">
+						<div class="col-auto">
+							<a id="sidepanel-toggler" class="sidepanel-toggler d-inline-block d-xl-none" href="#">
+								<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30"
+									role="img">
+									<title>Menu</title>
+									<path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10"
+										stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path>
+								</svg>
+							</a>
+						</div>
+						<div class="app-search-box col">
+							<h1 class="topbar-brand mb-0">TechnoKraft <span>Training &amp; Solution</span> Pvt. Ltd.
+							</h1>
+						</div>
+						<div class="app-utilities col-auto">
+							<div class="app-utility-item app-notifications-dropdown dropdown">
+								<a class="dropdown-toggle no-toggle-arrow" id="notifications-dropdown-toggle"
+									data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false"
+									title="Notifications">
+									<svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-bell icon"
+										fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+										<path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2z" />
+										<path fill-rule="evenodd"
+											d="M8 1.918l-.797.161A4.002 4.002 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4.002 4.002 0 0 0-3.203-3.92L8 1.917zM14.22 12c.223.447.481.801.78 1H1c.299-.199.557-.553.78-1C2.68 10.2 3 6.88 3 6c0-2.42 1.72-4.44 4.005-4.901a1 1 0 1 1 1.99 0A5.002 5.002 0 0 1 13 6c0 .88.32 4.2 1.22 6z" />
+									</svg>
+									<span class="icon-badge">3</span>
+								</a>
+								<div class="dropdown-menu p-0" aria-labelledby="notifications-dropdown-toggle">
+									<div class="dropdown-menu-header p-3">
+										<h5 class="dropdown-menu-title mb-0">Notifications</h5>
+									</div>
+									<div class="dropdown-menu-content">
+										<div class="item p-3">
+											<div class="row gx-2 justify-content-between align-items-center">
+												<div class="col-auto"><img class="profile-image"
+														src="assets/images/profiles/profile-1.png" alt=""></div>
+												<div class="col">
+													<div class="info">
+														<div class="desc">Nikita Patil shared a file with you.</div>
+														<div class="meta"> 2 hrs ago</div>
+													</div>
+												</div>
+											</div><a class="link-mask" href="notifications.html"></a>
+										</div>
+										<div class="item p-3">
+											<div class="row gx-2 justify-content-between align-items-center">
+												<div class="col-auto"><img class="profile-image"
+														src="assets/images/profiles/profile-2.png" alt=""></div>
+												<div class="col">
+													<div class="info">
+														<div class="desc">Kunal Patil sent you a new message.</div>
+														<div class="meta"> 7 days ago</div>
+													</div>
+												</div>
+											</div><a class="link-mask" href="notifications.html"></a>
+										</div>
+									</div>
+									<div class="dropdown-menu-footer p-2 text-center"><a href="notifications.html">View
+											all</a></div>
+								</div>
+							</div>
+							<div class="app-utility-item app-user-dropdown dropdown">
+								<a class="dropdown-toggle" id="user-dropdown-toggle" data-bs-toggle="dropdown" href="#"
+									role="button" aria-expanded="false"><img src="assets/images/user.png"
+										alt="user profile"></a>
+								<ul class="dropdown-menu" aria-labelledby="user-dropdown-toggle">
+									<li><a class="dropdown-item" href="account.html">Profile Info</a></li>
+									<li><a class="dropdown-item" href="help.html">Help</a></li>
+									<li>
+										<hr class="dropdown-divider">
+									</li>
+									<li><a class="dropdown-item" href="login.html">Logout</a></li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div id="app-sidepanel" class="app-sidepanel">
+			<div id="sidepanel-drop" class="sidepanel-drop"></div>
+			<div class="sidepanel-inner d-flex flex-column">
+				<a href="#" id="sidepanel-close" class="sidepanel-close d-xl-none">&times;</a>
+				<div class="app-user-info px-4 my-4 border-bottom pb-3">
+					<div class="d-flex align-items-center">
+						<img class="profile-image rounded-circle me-3" src="assets/images/user.png" alt=""
+							style="width:40px;height:40px;">
+						<div class="user-details">
+							<div class="user-name fw-bold small">Kunal Patil</div>
+							<div class="user-role text-muted" style="font-size:0.75rem;">College Partner</div>
+						</div>
+					</div>
+					<a href="account.html"
+						class="profile-shortcut d-block mt-2 small text-link text-decoration-none">View Profile</a>
+				</div>
+				<nav id="app-nav-main" class="app-nav app-nav-main flex-grow-1">
+					<ul class="app-menu list-unstyled accordion" id="menu-accordion">
+						<li class="nav-header small text-uppercase text-muted px-4 mb-2 mt-3">MAIN</li>
+						<li class="nav-item"><a class="nav-link" href="index.html"><span class="nav-icon"><i
+										class="fa-solid fa-house"></i></span><span
+									class="nav-link-text">Overview</span></a></li>
+						<li class="nav-item">
+							<a class="nav-link active" href="courses.html">
+								<span class="nav-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+								<span class="nav-link-text">Courses</span>
+							</a>
+						</li>
+						<li class="nav-item has-submenu">
+							<a class="nav-link submenu-toggle" href="#" data-bs-toggle="collapse"
+								data-bs-target="#submenu-referrals" aria-expanded="false"
+								aria-controls="submenu-referrals">
+								<span class="nav-icon"><i class="fa-solid fa-users"></i></span><span
+									class="nav-link-text">Referrals</span><span class="submenu-arrow"><i
+										class="fa-solid fa-chevron-down small"></i></span>
+							</a>
+							<div id="submenu-referrals" class="collapse submenu" data-bs-parent="#menu-accordion">
+								<ul class="submenu-list list-unstyled">
+									<li class="submenu-item"><a class="submenu-link" href="add-referral.html">Add
+											Referral</a></li>
+									<li class="submenu-item"><a class="submenu-link" href="orders.html">My Referrals</a>
+									</li>
+								</ul>
+							</div>
+						</li>
+						<li class="nav-header small text-uppercase text-muted px-4 mb-2 mt-3">BUSINESS</li>
+						<li class="nav-item"><a class="nav-link" href="offers.html"><span class="nav-icon"><i
+										class="fa-solid fa-gift text-warning"></i></span><span
+									class="nav-link-text">Offers</span><span class="ms-2 badge bg-orange">New</span></a>
+						</li>
+						<li class="nav-item"><a class="nav-link" href="earnings.html"><span class="nav-icon"><i
+										class="fa-solid fa-indian-rupee-sign text-success"></i></span><span
+									class="nav-link-text">Earnings</span></a></li>
+						<li class="nav-item"><a class="nav-link" href="payments.html"><span class="nav-icon"><i
+										class="fa-solid fa-receipt"></i></span><span
+									class="nav-link-text">Payments</span></a></li>
+						<li class="nav-header small text-uppercase text-muted px-4 mb-2 mt-3">SUPPORT</li>
+						<li class="nav-item"><a class="nav-link" href="notifications.html"><span class="nav-icon"><i
+										class="fa-solid fa-bell text-danger"></i></span><span
+									class="nav-link-text">Notifications</span><span
+									class="ms-2 badge bg-danger">3</span></a></li>
+						<li class="nav-item has-submenu">
+							<a class="nav-link submenu-toggle" href="#" data-bs-toggle="collapse"
+								data-bs-target="#submenu-reports" aria-expanded="false" aria-controls="submenu-reports">
+								<span class="nav-icon"><i class="fa-solid fa-chart-line"></i></span><span
+									class="nav-link-text">Reports</span><span class="submenu-arrow"><i
+										class="fa-solid fa-chevron-down small"></i></span>
+							</a>
+							<div id="submenu-reports" class="collapse submenu" data-bs-parent="#menu-accordion">
+								<ul class="submenu-list list-unstyled">
+									<li class="submenu-item"><a class="submenu-link" href="charts.html">Monthly
+											Performance</a></li>
+									<li class="submenu-item"><a class="submenu-link" href="charts.html">Conversion
+											Analytics</a></li>
+								</ul>
+							</div>
+						</li>
+					</ul>
+				</nav>
+				<div class="app-sidepanel-footer border-top pt-2">
+					<nav class="app-nav app-nav-footer">
+						<ul class="app-menu footer-menu list-unstyled">
+							<li class="nav-item">
+								<a class="nav-link" href="#"
+									onclick="if(confirm('Are you sure you want to logout?')) window.location.href='login.html';">
+									<span class="nav-icon"><i class="fa-solid fa-right-from-bracket"></i></span><span
+										class="nav-link-text">Logout</span>
+								</a>
+							</li>
+						</ul>
+					</nav>
+				</div>
+			</div>
+		</div>
+	</header>
+
+
+	<style>
+		:root {
+			--course-blue: #0984e3;
+			--course-green: #00b894;
+			--course-purple: #6c5ce7;
+			--course-dark: #1a1f36;
+			--course-gray: #f8f9fc;
+			--card-border: #eef0f6;
+		}
+
+		.page-header-course {
+			display: flex;
+			justify-content: space-between;
+			align-items: flex-end;
+			flex-wrap: wrap;
+			gap: 1rem;
+			margin-bottom: 2rem;
+		}
+
+		.search-filter-bar {
+			background: #fff;
+			padding: 1.25rem;
+			border-radius: 12px;
+			box-shadow: 0 2px 8px rgba(26, 31, 54, 0.03);
+			border: 1px solid var(--card-border);
+			margin-bottom: 2rem;
+			display: flex;
+			gap: 1rem;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+		}
+
+		.search-box {
+			position: relative;
+			flex: 1;
+			min-width: 250px;
+		}
+
+		.search-box input {
+			padding-left: 2.5rem;
+			border-radius: 8px;
+			border: 1px solid var(--card-border);
+			background: var(--course-gray);
+		}
+
+		.search-box i {
+			position: absolute;
+			left: 1rem;
+			top: 50%;
+			color: #6c757d;
+		}
+
+		.filter-group {
+			display: flex;
+			gap: 0.75rem;
+		}
+
+		.course-card {
+			background: #fff;
+			border-radius: 14px;
+			border: 1px solid var(--card-border);
+			overflow: hidden;
+			display: flex;
+			flex-direction: column;
+			transition: all 0.25s ease;
+			box-shadow: 0 4px 12px rgba(26, 31, 54, 0.03);
+			height: 100%;
+			position: relative;
+		}
+
+		.course-card:hover {
+			box-shadow: 0 12px 24px rgba(108, 92, 231, 0.08);
+			border-color: #d1d6e8;
+		}
+
+		.course-card-top {
+			padding: 1.5rem 1.5rem 1rem 1.5rem;
+			border-bottom: 1px solid var(--card-border);
+			position: relative;
+		}
+
+		.course-icon-wrap {
+			width: 52px;
+			height: 52px;
+			border-radius: 12px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: 1.5rem;
+			margin-bottom: 1.25rem;
+		}
+
+		.c-java {
+			background: #f0effe;
+			color: #6c5ce7;
+		}
+
+		.c-data {
+			background: #e3f2fd;
+			color: #0984e3;
+		}
+
+		.c-web {
+			background: #e8f5e9;
+			color: #2e7d32;
+		}
+
+		.c-cloud {
+			background: #fff8e6;
+			color: #f39c12;
+		}
+
+		.course-badges {
+			position: absolute;
+			top: 1.5rem;
+			right: 1.5rem;
+			display: flex;
+			gap: 0.5rem;
+		}
+
+		.cbadge {
+			padding: 0.25rem 0.65rem;
+			border-radius: 20px;
+			font-size: 0.7rem;
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.05em;
+			display: inline-flex;
+			align-items: center;
+			gap: 0.3rem;
+		}
+
+		.cbadge-star {
+			background: #fff8e6;
+			color: #b8860b;
+			border: 1px solid #f5d87e;
+		}
+
+		.cbadge-trend {
+			background: #f0effe;
+			color: #6c5ce7;
+			border: 1px solid #c4b5fd;
+		}
+
+		.course-title {
+			font-size: 1.15rem;
+			font-weight: 700;
+			color: var(--course-dark);
+			margin-bottom: 0.5rem;
+			line-height: 1.3;
+		}
+
+		.course-desc {
+			font-size: 0.85rem;
+			color: #6c757d;
+			line-height: 1.5;
+			margin-bottom: 1rem;
+			display: -webkit-box;
+			-webkit-line-clamp: 2;
+			-webkit-box-orient: vertical;
+			overflow: hidden;
+		}
+
+		.course-meta {
+			display: flex;
+			gap: 1rem;
+			font-size: 0.8rem;
+			color: #495057;
+			font-weight: 500;
+			margin-bottom: 0.5rem;
+		}
+
+		.course-meta span {
+			display: flex;
+			align-items: center;
+			gap: 0.4rem;
+		}
+
+		.course-card-mid {
+			padding: 1.25rem 1.5rem;
+			flex: 1;
+		}
+
+		.course-pricing {
+			display: flex;
+			align-items: flex-end;
+			gap: 0.5rem;
+			margin-bottom: 1rem;
+		}
+
+		.cp-new {
+			font-size: 1.5rem;
+			font-weight: 700;
+			color: var(--course-dark);
+			line-height: 1;
+		}
+
+		.cp-old {
+			font-size: 0.9rem;
+			color: #adb5bd;
+			text-decoration: line-through;
+			margin-bottom: 0.15rem;
+		}
+
+		.course-features {
+			list-style: none;
+			padding: 0;
+			margin: 0;
+		}
+
+		.course-features li {
+			display: flex;
+			align-items: center;
+			gap: 0.5rem;
+			font-size: 0.8rem;
+			color: #495057;
+			padding: 0.25rem 0;
+		}
+
+		.course-features li i {
+			color: var(--course-green);
+			font-size: 0.75rem;
+		}
+
+		.course-card-actions {
+			padding: 1.25rem 1.5rem;
+			background: var(--course-gray);
+			border-top: 1px solid var(--card-border);
+			gap: 0.75rem;
+			display: flex;
+		}
+
+		.btn-cdetail {
+			flex: 1;
+			border-color: #d1d6e8;
+			color: #495057;
+			font-weight: 600;
+			font-size: 0.85rem;
+		}
+
+		.btn-cdetail:hover {
+			background: #eef0f6;
+			color: var(--course-dark);
+		}
+
+		.btn-crefer {
+			flex: 1;
+			background: var(--course-purple);
+			color: #fff;
+			font-weight: 600;
+			border: none;
+			font-size: 0.85rem;
+		}
+
+		.btn-crefer:hover {
+			background: #5a4bcf;
+			color: #fff;
+		}
+	</style>
+
+	<div class="app-wrapper">
+		<div class="app-content pt-3 p-md-3 p-lg-4">
+			<div class="container-xl">
+
+				<nav aria-label="breadcrumb">
+					<ol class="breadcrumb mb-3">
+						<li class="breadcrumb-item"><a href="index.html">Dashboard</a></li>
+						<li class="breadcrumb-item active">Courses</li>
+					</ol>
+				</nav>
+
+				<div class="page-header-course">
+					<div>
+						<h1 class="app-page-title mb-1">Course Catalog</h1>
+						<div class="text-muted" style="font-size:0.95rem;">Explore our premium programs, refer students,
+							and earn commissions.</div>
+					</div>
+				</div>
+
+				<div class="search-filter-bar">
+					<div class="search-box">
+						<i class="fa-solid fa-magnifying-glass"></i>
+						<input type="text" class="form-control" placeholder="Search courses by name or keyword...">
+					</div>
+					<div class="filter-group">
+						<select class="form-select text-muted fw-bold bg-light">
+							<option selected>All Categories</option>
+							<option>Software Dev</option>
+							<option>Data & AI</option>
+							<option>Cloud Computing</option>
+						</select>
+						<select class="form-select text-muted fw-bold bg-light">
+							<option selected>Any Mode</option>
+							<option>Online Live</option>
+							<option>Offline / Campus</option>
+						</select>
+					</div>
+				</div>
+
+				<div class="row g-4 mb-5">
+
+					<!-- Java Full Stack -->
+					<div class="col-12 col-md-6 col-xl-4">
+						<div class="course-card">
+							<div class="course-card-top">
+								<div class="course-icon-wrap c-java"><i class="fa-brands fa-java"></i></div>
+								<div class="course-badges"><span class="cbadge cbadge-star"><i
+											class="fa-solid fa-star"></i> Featured</span></div>
+								<h3 class="course-title">Java Full Stack Development</h3>
+								<div class="course-desc">Master front-end and back-end development with Java, Spring
+									Boot, React, and MySQL.</div>
+								<div class="course-meta">
+									<span><i class="fa-regular fa-clock"></i> 6 Months</span>
+									<span><i class="fa-solid fa-chalkboard-user"></i> Hybrid Mode</span>
+								</div>
+							</div>
+							<div class="course-card-mid">
+								<div class="course-pricing">
+									<div class="cp-new">₹19,500</div>
+									<div class="cp-old">₹24,000</div>
+								</div>
+								<ul class="course-features">
+									<li><i class="fa-solid fa-check"></i> 100% Placement Assistance</li>
+									<li><i class="fa-solid fa-check"></i> Industry Certification</li>
+									<li><i class="fa-solid fa-check"></i> 15% Referral Commission</li>
+								</ul>
+							</div>
+							<div class="course-card-actions">
+								<a href="course-details.html" class="btn btn-outline-secondary btn-cdetail">View
+									Details</a>
+								<a href="add-referral.html" class="btn btn-crefer"><i
+										class="fa-solid fa-user-plus me-2"></i>Refer Student</a>
+							</div>
+						</div>
+					</div>
+
+					<!-- Data Science -->
+					<div class="col-12 col-md-6 col-xl-4">
+						<div class="course-card">
+							<div class="course-card-top">
+								<div class="course-icon-wrap c-data"><i class="fa-solid fa-chart-line"></i></div>
+								<div class="course-badges"><span class="cbadge cbadge-trend"><i
+											class="fa-solid fa-rocket"></i> Trending</span></div>
+								<h3 class="course-title">Data Science & ML Bootcamp</h3>
+								<div class="course-desc">Comprehensive bootcamp covering Python, Machine Learning
+									algorithms, and AI integration.</div>
+								<div class="course-meta">
+									<span><i class="fa-regular fa-clock"></i> 4 Months</span>
+									<span><i class="fa-solid fa-wifi"></i> Online Live</span>
+								</div>
+							</div>
+							<div class="course-card-mid">
+								<div class="course-pricing">
+									<div class="cp-new">₹17,999</div>
+									<div class="cp-old">₹22,000</div>
+								</div>
+								<ul class="course-features">
+									<li><i class="fa-solid fa-check"></i> Python, ML & AI Modules</li>
+									<li><i class="fa-solid fa-check"></i> Capstone Projects</li>
+									<li><i class="fa-solid fa-check"></i> 12% Referral Commission</li>
+								</ul>
+							</div>
+							<div class="course-card-actions">
+								<a href="course-details.html" class="btn btn-outline-secondary btn-cdetail">View
+									Details</a>
+								<a href="add-referral.html" class="btn btn-crefer"><i
+										class="fa-solid fa-user-plus me-2"></i>Refer Student</a>
+							</div>
+						</div>
+					</div>
+
+					<!-- Web Dev -->
+					<div class="col-12 col-md-6 col-xl-4">
+						<div class="course-card">
+							<div class="course-card-top">
+								<div class="course-icon-wrap c-web"><i class="fa-brands fa-html5"></i></div>
+								<h3 class="course-title">Web Development Foundation</h3>
+								<div class="course-desc">Start your coding journey with HTML, CSS, JavaScript, and
+									Bootstrap framework basics.</div>
+								<div class="course-meta">
+									<span><i class="fa-regular fa-clock"></i> 2 Months</span>
+									<span><i class="fa-solid fa-chalkboard-user"></i> Offline</span>
+								</div>
+							</div>
+							<div class="course-card-mid">
+								<div class="course-pricing">
+									<div class="cp-new">₹8,000</div>
+									<div class="cp-old">₹10,500</div>
+								</div>
+								<ul class="course-features">
+									<li><i class="fa-solid fa-check"></i> Build 5 Real Websites</li>
+									<li><i class="fa-solid fa-check"></i> Beginner Friendly</li>
+									<li><i class="fa-solid fa-check"></i> 10% Referral Commission</li>
+								</ul>
+							</div>
+							<div class="course-card-actions">
+								<a href="course-details.html" class="btn btn-outline-secondary btn-cdetail">View
+									Details</a>
+								<a href="add-referral.html" class="btn btn-crefer"><i
+										class="fa-solid fa-user-plus me-2"></i>Refer Student</a>
+							</div>
+						</div>
+					</div>
+
+				</div>
+
+			</div>
+		</div>
+		<footer class="app-footer">
+			<div class="container text-center py-3">
+				<small class="copyright">Design by <a class="app-link" href="https://www.technokraftservices.com/"
+						target="_blank" rel="noopener noreferrer">Technokraft Services LLP</a> | <a class="app-link"
+						href="https://tts.net.in/" target="_blank" rel="noopener noreferrer">TechnoKraft Training &amp;
+						Solution Pvt. Ltd.</a></small>
+			</div>
+		</footer>
+
+	</div><!-- /app-wrapper -->
+
+	<script src="assets/plugins/popper.min.js"></script>
+	<script src="assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+	<script src="assets/js/app.js"></script>
+	<script>
+		// ── Countdown Timer (target: end of month) ──
+		(function () {
+			const target = new Date('2026-03-31T23:59:59');
+			function pad(n) { return String(n).padStart(2, '0'); }
+			function tick() {
+				const now = new Date();
+				const diff = target - now;
+				if (diff <= 0) {
+					['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach(id => document.getElementById(id).textContent = '00');
+					return;
+				}
+				document.getElementById('cd-days').textContent = pad(Math.floor(diff / 86400000));
+				document.getElementById('cd-hours').textContent = pad(Math.floor((diff % 86400000) / 3600000));
+				document.getElementById('cd-mins').textContent = pad(Math.floor((diff % 3600000) / 60000));
+				document.getElementById('cd-secs').textContent = pad(Math.floor((diff % 60000) / 1000));
+			}
+			tick();
+			setInterval(tick, 1000);
+		})();
+
+		// ── Clone cards into filtered tabs ──
+		document.addEventListener('DOMContentLoaded', function () {
+			// Course tab — clone first 5 course cards (col-xl-4 cards)
+			const courseCards = document.querySelectorAll('#pane-all .row:nth-of-type(1) .offer-card');
+			const courseTarget = document.getElementById('course-cards-clone');
+			courseCards.forEach(card => {
+				const wrap = document.createElement('div');
+				wrap.className = 'col-12 col-md-6 col-xl-4';
+				wrap.innerHTML = card.parentElement.innerHTML || card.outerHTML;
+				// just clone the col div
+				courseTarget.appendChild(card.closest('.col-12').cloneNode(true));
+			});
+
+			// Referral tab — clone referral cards
+			const refCards = document.querySelectorAll('#pane-all .row:nth-of-type(2) .col-12');
+			const refTarget = document.getElementById('referral-cards-clone');
+			refCards.forEach(col => refTarget.appendChild(col.cloneNode(true)));
+
+			// Placement tab — clone placement cards
+			const plCards = document.querySelectorAll('#pane-all .row:nth-of-type(3) .col-12');
+			const plTarget = document.getElementById('placement-cards-clone');
+			plCards.forEach(col => plTarget.appendChild(col.cloneNode(true)));
+		});
+	</script>
+</body>
+
+</html>
+<script src="assets/plugins/popper.min.js"></script>
+<script src="assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+
+</html>
