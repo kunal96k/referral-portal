@@ -783,6 +783,7 @@
 			margin-bottom: 1rem;
 			display: -webkit-box;
 			-webkit-line-clamp: 2;
+			line-clamp: 2;
 			-webkit-box-orient: vertical;
 			overflow: hidden;
 		}
@@ -905,7 +906,6 @@
 
 				<div class="search-filter-bar">
 					<div class="search-box">
-						<i class="fa-solid fa-magnifying-glass"></i>
 						<input type="text" class="form-control" placeholder="Search courses by name or keyword...">
 					</div>
 					<div class="filter-group">
@@ -932,7 +932,7 @@
 								<div class="course-icon-wrap c-java"><i class="fa-brands fa-java"></i></div>
 								<div class="course-badges"><span class="cbadge cbadge-star"><i
 											class="fa-solid fa-star"></i> Featured</span></div>
-								<h3 class="course-title">Java Full Stack Development</h3>
+								<h3 class="course-title ">Java Full Stack Development</h3>
 								<div class="course-desc">Master front-end and back-end development with Java, Spring
 									Boot, React, and MySQL.</div>
 								<div class="course-meta">
@@ -1091,12 +1091,6 @@
 			plCards.forEach(col => plTarget.appendChild(col.cloneNode(true)));
 		});
 	</script>
-</body>
-
-</html>
-<script src="assets/plugins/popper.min.js"></script>
-<script src="assets/plugins/bootstrap/js/bootstrap.min.js"></script>
-<script src="assets/js/app.js"></script>
 </body>
 
 </html>
