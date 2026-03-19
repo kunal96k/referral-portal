@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"> 
 <head>
-    <title>TTS College Dashboard | TechnoKraft Training & Solution</title>
+    <title>TTS Referral Partner Dashboard | TechnoKraft Training &amp; Solution</title>
     
     <!-- Meta -->
     <meta charset="utf-8">
@@ -18,47 +18,291 @@
     <!-- App CSS -->  
     <link id="theme-style" rel="stylesheet" href="assets/css/portal.css">
     <link rel="stylesheet" href="assets/css/custom.css">
+	<style>
+		.auth-card {
+			max-width: 560px;
+		}
+
+		.auth-subtitle {
+			color: rgba(0, 0, 0, 0.6);
+			font-size: 0.95rem;
+			line-height: 1.4;
+		}
+
+		.input-with-icon {
+			position: relative;
+		}
+
+		.input-with-icon .form-control,
+		.input-with-icon .form-select {
+			padding-left: 2.65rem;
+		}
+
+		.input-with-icon .input-icon {
+			position: absolute;
+			left: 0.9rem;
+			top: 50%;
+			transform: translateY(-50%);
+			color: rgba(0, 0, 0, 0.45);
+			pointer-events: none;
+		}
+
+		.password-field-container {
+			position: relative;
+		}
+
+		.password-toggle {
+			position: absolute;
+			right: 0.75rem;
+			top: 50%;
+			transform: translateY(-50%);
+			border: none;
+			background: transparent;
+			color: rgba(0, 0, 0, 0.55);
+			padding: 0.25rem 0.35rem;
+			border-radius: 6px;
+		}
+
+		.password-toggle:focus {
+			outline: 2px solid rgba(217, 37, 37, 0.25);
+			outline-offset: 2px;
+		}
+
+		.inline-feedback {
+			margin-top: 0.45rem;
+			font-size: 0.875rem;
+		}
+
+		.inline-feedback.is-error {
+			color: #b42318;
+		}
+
+		.inline-feedback.is-success {
+			color: #067647;
+		}
+
+		.pw-strength {
+			display: flex;
+			align-items: center;
+			gap: 0.5rem;
+			margin-top: 0.5rem;
+		}
+
+		.pw-meter {
+			flex: 1;
+			height: 8px;
+			border-radius: 999px;
+			background: rgba(0, 0, 0, 0.08);
+			overflow: hidden;
+		}
+
+		.pw-meter-fill {
+			height: 100%;
+			width: 0%;
+			background: #b42318;
+			transition: width 0.2s ease;
+		}
+
+		.pw-label {
+			font-size: 0.82rem;
+			color: rgba(0, 0, 0, 0.65);
+			min-width: 74px;
+			text-align: right;
+		}
+
+		.btn-loading {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 0.6rem;
+		}
+
+		.btn-spinner {
+			width: 1rem;
+			height: 1rem;
+			border: 2px solid rgba(255, 255, 255, 0.5);
+			border-top-color: #fff;
+			border-radius: 999px;
+			animation: spin 0.9s linear infinite;
+		}
+
+		@keyframes spin {
+			to {
+				transform: rotate(360deg);
+			}
+		}
+
+		.benefits-panel {
+			background: rgba(255, 255, 255, 0.92);
+			border: 1px solid rgba(255, 255, 255, 0.7);
+		}
+
+		.benefits-title {
+			font-weight: 700;
+			margin-bottom: 0.75rem;
+		}
+
+		.benefits-list {
+			margin: 0;
+			padding-left: 0;
+			list-style: none;
+			display: grid;
+			gap: 0.6rem;
+		}
+
+		.benefits-list li {
+			display: flex;
+			align-items: flex-start;
+			gap: 0.55rem;
+			font-size: 0.95rem;
+		}
+
+		.benefits-list i {
+			margin-top: 0.2rem;
+			color: #067647;
+		}
+	</style>
 
 </head> 
 
 <body class="app app-signup p-0">    	
     <div class="row g-0 app-auth-wrapper">
-	    <div class="col-12 col-md-7 col-lg-6 auth-main-col text-center p-5">
+	    <div class="col-12 col-md-7 col-lg-6 auth-main-col text-center p-5 px-2">
 		    <div class="d-flex flex-column align-content-end">
-			    <div class="app-auth-body mx-auto">	
+			    <div class="app-auth-body mx-auto auth-card">	
 				    <div class="app-auth-branding mb-4"><a class="app-logo" href="index.html"><img class="logo-icon me-2" src="assets/images/app-logo.svg" alt="logo"></a></div>
-					<h2 class="auth-heading text-center mb-4">Sign up</h2>					
+					<h2 class="auth-heading text-center mb-2">Join TTS Referral Partner Program</h2>
+					<div class="auth-subtitle text-center mb-4">Earn rewards by referring students to TTS courses</div>				
 	
 					<div class="auth-form-container text-start mx-auto">
 						<form class="auth-form auth-signup-form">         
-							<div class="email mb-3">
-								<label class="sr-only" for="signup-email">Your Name</label>
-								<input id="signup-name" name="signup-name" type="text" class="form-control signup-name" placeholder="Full name" required="required">
+							<div class="row g-2">
+								<div class="col-12 col-lg-6">
+									<div class="mb-3">
+										<label class="sr-only" for="signup-name">Full Name</label>
+										<div class="input-with-icon">
+											<span class="input-icon" aria-hidden="true"><i class="fa-solid fa-id-card"></i></span>
+											<input id="signup-name" name="signup-name" type="text" class="form-control"
+												placeholder="Full name" autocomplete="name" required="required">
+										</div>
+										<div class="inline-feedback is-error d-none" id="err-name"></div>
+									</div>
+								</div>
+								<div class="col-12 col-lg-6">
+									<div class="mb-3">
+										<label class="sr-only" for="signup-email">Email</label>
+										<div class="input-with-icon">
+											<span class="input-icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
+											<input id="signup-email" name="signup-email" type="email" class="form-control"
+												placeholder="Email" autocomplete="email" required="required">
+										</div>
+										<div class="inline-feedback is-error d-none" id="err-email"></div>
+									</div>
+								</div>
+								<div class="col-12 col-lg-6">
+									<div class="mb-3">
+										<label class="sr-only" for="signup-phone">Phone Number</label>
+										<div class="input-with-icon">
+											<span class="input-icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
+											<input id="signup-phone" name="signup-phone" type="tel" class="form-control"
+												placeholder="Phone number" inputmode="numeric" autocomplete="tel" required="required">
+										</div>
+										<div class="inline-feedback is-error d-none" id="err-phone"></div>
+									</div>
+								</div>
+								<div class="col-12 col-lg-6">
+									<div class="mb-3">
+										<label class="sr-only" for="signup-user-type">User Type</label>
+										<div class="input-with-icon">
+											<span class="input-icon" aria-hidden="true"><i class="fa-solid fa-user-tag"></i></span>
+											<select id="signup-user-type" name="signup-user-type" class="form-select" required="required">
+												<option value="" selected disabled>Select user type</option>
+												<option value="college">College Staff</option>
+												<option value="individual">Individual Referrer</option>
+											</select>
+										</div>
+										<div class="inline-feedback is-error d-none" id="err-user-type"></div>
+									</div>
+								</div>
 							</div>
-							<div class="email mb-3">
-								<label class="sr-only" for="signup-email">Your Email</label>
-								<input id="signup-email" name="signup-email" type="email" class="form-control signup-email" placeholder="Email" required="required">
+							<div class="mb-3 d-none" id="college-name-wrap">
+								<label class="sr-only" for="signup-college">College Name</label>
+								<div class="input-with-icon">
+									<span class="input-icon" aria-hidden="true"><i class="fa-solid fa-building-columns"></i></span>
+									<input id="signup-college" name="signup-college" type="text" class="form-control"
+										placeholder="College name" autocomplete="organization">
+								</div>
+								<div class="inline-feedback is-error d-none" id="err-college"></div>
 							</div>
-							<div class="password mb-3">
-								<label class="sr-only" for="signup-password">Password</label>
-								<div class="password-field-container">
-									<input id="signup-password" name="signup-password" type="password" class="form-control signup-password" placeholder="Create a password" required="required">
-									<button type="button" class="password-toggle" id="signup-password-toggle">
-										<i class="fa-solid fa-eye"></i>
-									</button>
+							<div class="row g-2">
+								<div class="col-12 col-lg-6">
+									<div class="mb-3">
+										<label class="sr-only" for="signup-city">City</label>
+										<div class="input-with-icon">
+											<span class="input-icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+											<input id="signup-city" name="signup-city" type="text" class="form-control"
+												placeholder="City (optional)" autocomplete="address-level2">
+										</div>
+									</div>
+								</div>
+								<div class="col-12 col-lg-6">
+									<div class="mb-3">
+										<label class="sr-only" for="signup-state">State</label>
+										<div class="input-with-icon">
+											<span class="input-icon" aria-hidden="true"><i class="fa-solid fa-map"></i></span>
+											<input id="signup-state" name="signup-state" type="text" class="form-control"
+												placeholder="State (optional)" autocomplete="address-level1">
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="row g-2">
+								<div class="col-12 col-lg-6">
+									<div class="mb-3">
+										<label class="sr-only" for="signup-password">Password</label>
+										<div class="password-field-container input-with-icon">
+											<span class="input-icon" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
+											<input id="signup-password" name="signup-password" type="password" class="form-control"
+												placeholder="Create a password" autocomplete="new-password" required="required">
+											<button type="button" class="password-toggle" id="signup-password-toggle">
+												<i class="fa-solid fa-eye"></i>
+											</button>
+										</div>
+										<div class="pw-strength" aria-live="polite">
+											<div class="pw-meter" aria-hidden="true"><div class="pw-meter-fill" id="pw-fill"></div></div>
+											<div class="pw-label" id="pw-label">Weak</div>
+										</div>
+										<div class="inline-feedback is-error d-none" id="err-password"></div>
+									</div>
+								</div>
+								<div class="col-12 col-lg-6">
+									<div class="mb-3">
+										<label class="sr-only" for="signup-confirm">Confirm Password</label>
+										<div class="password-field-container input-with-icon">
+											<span class="input-icon" aria-hidden="true"><i class="fa-solid fa-shield"></i></span>
+											<input id="signup-confirm" name="signup-confirm" type="password" class="form-control"
+												placeholder="Confirm password" autocomplete="new-password" required="required">
+											<button type="button" class="password-toggle" id="signup-confirm-toggle">
+												<i class="fa-solid fa-eye"></i>
+											</button>
+										</div>
+										<div class="inline-feedback is-error d-none" id="err-confirm"></div>
+									</div>
 								</div>
 							</div>
 							<div class="extra mb-3">
 								<div class="form-check">
-									<input class="form-check-input" type="checkbox" value="" id="RememberPassword">
-									<label class="form-check-label" for="RememberPassword">
-									I agree to TTS's <a href="#" class="app-link">Terms of Service</a> and <a href="#" class="app-link">Privacy Policy</a>.
+									<input class="form-check-input" type="checkbox" value="" id="signup-terms" required="required">
+									<label class="form-check-label" for="signup-terms">
+									I agree to <a href="#" class="app-link">Terms &amp; Privacy Policy</a>
 									</label>
 								</div>
 							</div><!--//extra-->
+							<div class="inline-feedback is-success d-none" id="approval-msg">Your account request has been submitted. You will get access after admin approval.</div>
+							<div class="inline-feedback is-error d-none" id="err-form"></div>
 							
 							<div class="text-center">
-								<button type="submit" class="btn app-btn-primary w-100 theme-btn mx-auto">Sign Up</button>
+								<button type="submit" class="btn app-btn-primary w-30 theme-btn mx-auto" id="signup-submit" disabled>Request Access</button>
 							</div>
 						</form><!--//auth-form-->
 						
@@ -69,49 +313,235 @@
 				    
 			    </div><!--//auth-body-->
 		    
-			    <footer class="app-auth-footer">
-			    	<div class="container text-center py-3">
-			         <!-- Design by Technokraft Services LLP -->
-		        	<small class="copyright">Design by <a class="app-link" href="https://www.technokraftservices.com/" target="_blank" rel="noopener noreferrer">Technokraft Services LLP</a> | <a class="app-link" href="https://tts.net.in/" target="_blank" rel="noopener noreferrer">TechnoKraft Training & Solution Pvt. Ltd.</a></small>
-			       
-
-			    	</div>
-			    </footer><!--//app-auth-footer-->	
 		    </div><!--//flex-column-->   
 	    </div><!--//auth-main-col-->
-	    <div class="col-12 col-md-5 col-lg-6 h-100 auth-background-col">
-		    <div class="auth-background-holder">			    
-		    </div>
-		    <div class="auth-background-mask"></div>
-		    <div class="auth-background-overlay p-3 p-lg-5">
-			    <div class="d-flex flex-column align-content-end h-100">
-				    <div class="h-100"></div>
-				    <div class="overlay-content p-3 p-lg-4 rounded">
-					    <h5 class="mb-3 overlay-title">TTS</h5>
-				    <div><a href="https://tts.net.in/" target="_blank" rel="noopener noreferrer">TechnoKraft Training & Solution Pvt. Ltd.</a></div>
+		    <div class="col-12 col-md-5 col-lg-6 h-100 auth-background-col">
+		    	<div class="auth-background-holder">			    
+		    	</div>
+		    	<div class="auth-background-mask"></div>
+		    	<div class="auth-background-overlay p-3 p-lg-5">
+			    	<div class="d-flex flex-column align-content-end h-100">
+				    	<div class="h-100"></div>
+				    	<div class="overlay-content p-3 p-lg-4 rounded benefits-panel">
+					    	<div class="benefits-title">Why join as a Referral Partner?</div>
+						<ul class="benefits-list">
+							<li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Earn commission on referrals</span></li>
+							<li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Track student progress</span></li>
+							<li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Transparent payments</span></li>
+						</ul>
+						<hr class="my-3" style="opacity:.15;">
+						<div><a href="https://tts.net.in/" target="_blank" rel="noopener noreferrer">TechnoKraft Training &amp; Solution Pvt. Ltd.</a></div>
+						<hr class="my-3" style="opacity:.15;">
+						<small class="copyright">Design by <a class="app-link" href="https://www.technokraftservices.com/" target="_blank" rel="noopener noreferrer">Technokraft Services LLP</a> | <a class="app-link" href="https://tts.net.in/" target="_blank" rel="noopener noreferrer">TechnoKraft Training &amp; Solution Pvt. Ltd.</a></small>
+					</div>
 				</div>
-			</div>
-	    </div><!--//auth-background-overlay-->
-	    </div><!--//auth-background-col-->
+		    	</div><!--//auth-background-overlay-->
+		    </div><!--//auth-background-col-->
     
     </div><!--//row-->
 
 
     <script>
-        document.getElementById('signup-password-toggle').addEventListener('click', function() {
-            const passwordInput = document.getElementById('signup-password');
-            const icon = this.querySelector('i');
+		const form = document.querySelector('.auth-signup-form');
+		const nameInput = document.getElementById('signup-name');
+		const emailInput = document.getElementById('signup-email');
+		const phoneInput = document.getElementById('signup-phone');
+		const userTypeSelect = document.getElementById('signup-user-type');
+		const collegeWrap = document.getElementById('college-name-wrap');
+		const collegeInput = document.getElementById('signup-college');
+		const pwInput = document.getElementById('signup-password');
+		const pwConfirmInput = document.getElementById('signup-confirm');
+		const terms = document.getElementById('signup-terms');
+		const submitBtn = document.getElementById('signup-submit');
+		const approvalMsg = document.getElementById('approval-msg');
+		const errForm = document.getElementById('err-form');
+		const pwFill = document.getElementById('pw-fill');
+		const pwLabel = document.getElementById('pw-label');
 
-            if (passwordInput.type === 'password') {
-                passwordInput.type = 'text';
-                icon.classList.remove('fa-eye');
-                icon.classList.add('fa-eye-slash');
-            } else {
-                passwordInput.type = 'password';
-                icon.classList.remove('fa-eye-slash');
-                icon.classList.add('fa-eye');
-            }
-        });
+		function show(el, text) {
+			el.classList.remove('d-none');
+			el.textContent = text;
+		}
+
+		function hide(el) {
+			el.classList.add('d-none');
+			el.textContent = '';
+		}
+
+		function togglePw(toggleId, inputId) {
+			document.getElementById(toggleId).addEventListener('click', function () {
+				const input = document.getElementById(inputId);
+				const icon = this.querySelector('i');
+				if (input.type === 'password') {
+					input.type = 'text';
+					icon.classList.remove('fa-eye');
+					icon.classList.add('fa-eye-slash');
+				} else {
+					input.type = 'password';
+					icon.classList.remove('fa-eye-slash');
+					icon.classList.add('fa-eye');
+				}
+			});
+		}
+
+		togglePw('signup-password-toggle', 'signup-password');
+		togglePw('signup-confirm-toggle', 'signup-confirm');
+
+		function scorePassword(pw) {
+			let score = 0;
+			if (!pw) return 0;
+			if (pw.length >= 8) score += 1;
+			if (/[A-Z]/.test(pw)) score += 1;
+			if (/[0-9]/.test(pw)) score += 1;
+			if (/[^A-Za-z0-9]/.test(pw)) score += 1;
+			return score;
+		}
+
+		function updatePwStrength() {
+			const s = scorePassword(pwInput.value);
+			const pct = Math.min(100, (s / 4) * 100);
+			pwFill.style.width = pct + '%';
+			if (s <= 1) {
+				pwFill.style.background = '#b42318';
+				pwLabel.textContent = 'Weak';
+				return;
+			}
+			if (s === 2 || s === 3) {
+				pwFill.style.background = '#b54708';
+				pwLabel.textContent = 'Medium';
+				return;
+			}
+			pwFill.style.background = '#067647';
+			pwLabel.textContent = 'Strong';
+		}
+
+		pwInput.addEventListener('input', updatePwStrength);
+
+		userTypeSelect.addEventListener('change', function () {
+			hide(document.getElementById('err-user-type'));
+			if (this.value === 'college') {
+				collegeWrap.classList.remove('d-none');
+				collegeInput.setAttribute('required', 'required');
+			} else {
+				collegeWrap.classList.add('d-none');
+				collegeInput.removeAttribute('required');
+				collegeInput.value = '';
+				hide(document.getElementById('err-college'));
+			}
+			validate();
+		});
+
+		function validEmail(v) {
+			return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+		}
+
+		function validPhone(v) {
+			const x = v.trim();
+			return /^\+?91[ -]?\d{10}$/.test(x) || /^\d{10}$/.test(x);
+		}
+
+		function validate() {
+			hide(approvalMsg);
+			hide(errForm);
+
+			let ok = true;
+
+			const errName = document.getElementById('err-name');
+			const errEmail = document.getElementById('err-email');
+			const errPhone = document.getElementById('err-phone');
+			const errUserType = document.getElementById('err-user-type');
+			const errCollege = document.getElementById('err-college');
+			const errPassword = document.getElementById('err-password');
+			const errConfirm = document.getElementById('err-confirm');
+
+			hide(errName);
+			hide(errEmail);
+			hide(errPhone);
+			hide(errUserType);
+			hide(errCollege);
+			hide(errPassword);
+			hide(errConfirm);
+
+			if (!nameInput.value.trim()) {
+				show(errName, 'Full name is required.');
+				ok = false;
+			}
+			if (!emailInput.value.trim()) {
+				show(errEmail, 'Email is required.');
+				ok = false;
+			} else if (!validEmail(emailInput.value)) {
+				show(errEmail, 'Enter a valid email address.');
+				ok = false;
+			}
+			if (!phoneInput.value.trim()) {
+				show(errPhone, 'Phone number is required.');
+				ok = false;
+			} else if (!validPhone(phoneInput.value)) {
+				show(errPhone, 'Enter a valid 10-digit mobile number.');
+				ok = false;
+			}
+			if (!userTypeSelect.value) {
+				show(errUserType, 'Please select a user type.');
+				ok = false;
+			}
+			if (userTypeSelect.value === 'college' && !collegeInput.value.trim()) {
+				show(errCollege, 'College name is required for College Staff.');
+				ok = false;
+			}
+			if (!pwInput.value) {
+				show(errPassword, 'Password is required.');
+				ok = false;
+			} else if (pwInput.value.length < 8) {
+				show(errPassword, 'Use at least 8 characters.');
+				ok = false;
+			}
+			if (!pwConfirmInput.value) {
+				show(errConfirm, 'Please confirm your password.');
+				ok = false;
+			} else if (pwConfirmInput.value !== pwInput.value) {
+				show(errConfirm, 'Passwords do not match.');
+				ok = false;
+			}
+			if (!terms.checked) {
+				ok = false;
+			}
+
+			submitBtn.disabled = !ok;
+			return ok;
+		}
+
+		['input', 'blur'].forEach((evt) => {
+			[nameInput, emailInput, phoneInput, pwInput, pwConfirmInput, terms, collegeInput].forEach((el) => {
+				el.addEventListener(evt, validate);
+			});
+		});
+		userTypeSelect.addEventListener('blur', validate);
+		updatePwStrength();
+		validate();
+
+		form.addEventListener('submit', function (e) {
+			e.preventDefault();
+			if (!validate()) {
+				show(errForm, 'Please fix the highlighted fields to continue.');
+				return;
+			}
+
+			submitBtn.disabled = true;
+			const originalHtml = submitBtn.innerHTML;
+			submitBtn.classList.add('btn-loading');
+			submitBtn.innerHTML = '<span class="btn-spinner" aria-hidden="true"></span><span>Submitting...</span>';
+
+			window.setTimeout(() => {
+				submitBtn.classList.remove('btn-loading');
+				submitBtn.innerHTML = originalHtml;
+				show(approvalMsg, 'Your account request has been submitted. You will get access after admin approval.');
+				form.reset();
+				collegeWrap.classList.add('d-none');
+				collegeInput.removeAttribute('required');
+				updatePwStrength();
+				validate();
+			}, 900);
+		});
     </script>
 </body>
 </html> 

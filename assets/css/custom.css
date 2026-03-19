@@ -178,3 +178,80 @@ html * {
     scrollbar-width: thin;
     scrollbar-color: #d6d9e0 transparent;
 }
+
+/* Global button UX: pointer, visible focus ring, consistent hover */
+.btn,
+button,
+[role="button"],
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+    cursor: pointer;
+}
+
+.btn:disabled,
+button:disabled,
+input[type="button"]:disabled,
+input[type="submit"]:disabled,
+input[type="reset"]:disabled {
+    cursor: not-allowed;
+    opacity: .75;
+}
+
+.btn:focus,
+button:focus,
+input[type="button"]:focus,
+input[type="submit"]:focus,
+input[type="reset"]:focus {
+    outline: none;
+}
+
+.btn:focus-visible,
+button:focus-visible,
+input[type="button"]:focus-visible,
+input[type="submit"]:focus-visible,
+input[type="reset"]:focus-visible,
+a.btn:focus-visible {
+    outline: 2px solid rgba(217, 37, 37, .35);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 .2rem rgba(217, 37, 37, .18);
+}
+
+/* Auth pages: avoid layout overlap/overflow in long forms */
+.app-auth-wrapper {
+    min-height: 100vh;
+}
+
+.app-auth-wrapper .auth-main-col,
+.app-auth-wrapper .auth-background-col {
+    min-height: 100vh;
+}
+
+.app-auth-wrapper .auth-main-col {
+    display: flex;
+}
+
+.app-auth-wrapper .auth-main-col > .d-flex {
+    width: 100%;
+    min-height: 100vh;
+}
+
+.app-auth-wrapper .app-auth-body {
+    flex: 1 1 auto;
+}
+
+.app-auth-wrapper .app-auth-footer {
+    margin-top: auto;
+}
+
+@media (max-width: 575.98px) {
+    .app-auth-wrapper .auth-main-col {
+        padding: 1.5rem !important;
+    }
+}
+
+.app-btn-primary:disabled,
+.btn.app-btn-primary:disabled {
+    background: #d92525;
+    border-color: #d92525;
+}

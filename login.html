@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-	<title>TTS College Dashboard | TechnoKraft Training & Solution</title>
+	<title>TTS Referral Partner Dashboard | TechnoKraft Training &amp; Solution</title>
 
 	<!-- Meta -->
 	<meta charset="utf-8">
@@ -19,6 +19,94 @@
 	<!-- App CSS -->
 	<link id="theme-style" rel="stylesheet" href="assets/css/portal.css">
 	<link rel="stylesheet" href="assets/css/custom.css">
+	<style>
+		.auth-card {
+			max-width: 520px;
+		}
+
+		.auth-subtitle {
+			color: rgba(0, 0, 0, 0.6);
+			font-size: 0.95rem;
+			line-height: 1.4;
+		}
+
+		.input-with-icon {
+			position: relative;
+		}
+
+		.input-with-icon .form-control {
+			padding-left: 2.65rem;
+		}
+
+		.input-icon {
+			position: absolute;
+			left: 0.9rem;
+			top: 50%;
+			transform: translateY(-50%);
+			color: rgba(0, 0, 0, 0.45);
+			pointer-events: none;
+		}
+
+		.password-field-container .form-control {
+			padding-left: 2.65rem;
+		}
+
+		.password-field-container {
+			position: relative;
+		}
+
+		.password-toggle {
+			position: absolute;
+			right: 0.75rem;
+			top: 50%;
+			transform: translateY(-50%);
+			border: none;
+			background: transparent;
+			color: rgba(0, 0, 0, 0.55);
+			padding: 0.25rem 0.35rem;
+			border-radius: 6px;
+		}
+
+		.password-toggle:focus {
+			outline: 2px solid rgba(217, 37, 37, 0.25);
+			outline-offset: 2px;
+		}
+
+		.inline-feedback {
+			margin-top: 0.5rem;
+			font-size: 0.875rem;
+		}
+
+		.inline-feedback.is-error {
+			color: #b42318;
+		}
+
+		.inline-feedback.is-warning {
+			color: #b54708;
+		}
+
+		.btn-loading {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 0.6rem;
+		}
+
+		.btn-spinner {
+			width: 1rem;
+			height: 1rem;
+			border: 2px solid rgba(255, 255, 255, 0.5);
+			border-top-color: #fff;
+			border-radius: 999px;
+			animation: spin 0.9s linear infinite;
+		}
+
+		@keyframes spin {
+			to {
+				transform: rotate(360deg);
+			}
+		}
+	</style>
 
 </head>
 
@@ -26,26 +114,36 @@
 	<div class="row g-0 app-auth-wrapper">
 		<div class="col-12 col-md-7 col-lg-6 auth-main-col text-center p-5">
 			<div class="d-flex flex-column align-content-end">
-				<div class="app-auth-body mx-auto">
+				<div class="app-auth-body mx-auto auth-card">
 					<div class="app-auth-branding mb-4"><a class="app-logo" href="index.html"><img
-								class="logo-icon me-2" src="assets/images/app-logo.svg" alt="logo"></a></div>
-					<h2 class="auth-heading text-center mb-5">Log in to Portal</h2>
+							class="logo-icon me-2" src="assets/images/app-logo.svg" alt="logo"></a></div>
+					<h2 class="auth-heading text-center mb-2">Login to Your Referral Dashboard</h2>
+					<div class="auth-subtitle text-center mb-4">Track referrals, earnings, and payments in one place</div>
 					<div class="auth-form-container text-start">
 						<form class="auth-form login-form">
-							<div class="username mb-3">
-								<label class="sr-only" for="signin-username">Username</label>
-								<input id="signin-username" name="signin-username" type="text"
-									class="form-control signin-username" placeholder="Username" required="required">
+							<div class="mb-3">
+								<label class="sr-only" for="signin-identifier">Email or Mobile Number</label>
+								<div class="input-with-icon">
+									<span class="input-icon" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+									<input id="signin-identifier" name="signin-identifier" type="text"
+										class="form-control" placeholder="Email or mobile number" autocomplete="username"
+										required="required">
+								</div>
+								<div class="inline-feedback is-error d-none" id="signin-identifier-error"></div>
 							</div><!--//form-group-->
 							<div class="password mb-3">
 								<label class="sr-only" for="signin-password">Password</label>
-								<div class="password-field-container">
+								<div class="password-field-container input-with-icon">
+									<span class="input-icon" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
 									<input id="signin-password" name="signin-password" type="password"
-										class="form-control signin-password" placeholder="Password" required="required">
+										class="form-control" placeholder="Password" autocomplete="current-password"
+										required="required">
 									<button type="button" class="password-toggle" id="password-toggle">
 										<i class="fa-solid fa-eye"></i>
 									</button>
 								</div>
+								<div class="inline-feedback is-error d-none" id="signin-password-error"></div>
+								<div class="inline-feedback d-none" id="signin-state"></div>
 								<div class="extra mt-3 row justify-content-between">
 									<div class="col-6">
 										<div class="form-check">
@@ -64,8 +162,8 @@
 								</div><!--//extra-->
 							</div><!--//form-group-->
 							<div class="text-center">
-								<button type="submit" class="btn app-btn-primary w-100 theme-btn mx-auto">Log
-									In</button>
+								<button type="submit" class="btn app-btn-primary w-20 theme-btn mx-auto" id="login-submit"
+									disabled>Access Dashboard</button>
 							</div>
 						</form>
 
@@ -75,18 +173,6 @@
 
 				</div><!--//auth-body-->
 
-				<footer class="app-auth-footer">
-					<div class="container text-center py-3">
-						<!-- Design by Technokraft Services LLP -->
-						<small class="copyright">Design by <a class="app-link"
-								href="https://www.technokraftservices.com/" target="_blank"
-								rel="noopener noreferrer">Technokraft Services LLP</a> | <a class="app-link"
-								href="https://tts.net.in" target="_blank" rel="noopener noreferrer">TechnoKraft Training
-								& Solution Pvt. Ltd.</a></small>
-
-
-					</div>
-				</footer><!--//app-auth-footer-->
 			</div><!--//flex-column-->
 		</div><!--//auth-main-col-->
 		<div class="col-12 col-md-5 col-lg-6 h-100 auth-background-col">
@@ -99,6 +185,8 @@
 					<div class="overlay-content p-3 p-lg-4 rounded">
 						<div><a href="https://tts.net.in" target="_blank" rel="noopener noreferrer">TechnoKraft Training
 								& Solution Pvt. Ltd.</a></div>
+						<hr class="my-3" style="opacity:.15;">
+						<small class="copyright">Design by <a class="app-link" href="https://www.technokraftservices.com/" target="_blank" rel="noopener noreferrer">Technokraft Services LLP</a> | <a class="app-link" href="https://tts.net.in" target="_blank" rel="noopener noreferrer">TechnoKraft Training &amp; Solution Pvt. Ltd.</a></small>
 					</div>
 				</div>
 			</div><!--//auth-background-overlay-->
@@ -108,16 +196,100 @@
 
 
 	<script>
-		document.querySelector('.login-form').addEventListener('submit', function (e) {
-			e.preventDefault();
-			const username = document.getElementById('signin-username').value;
-			const password = document.getElementById('signin-password').value;
+		const form = document.querySelector('.login-form');
+		const identifierInput = document.getElementById('signin-identifier');
+		const passwordInput = document.getElementById('signin-password');
+		const submitBtn = document.getElementById('login-submit');
+		const identifierError = document.getElementById('signin-identifier-error');
+		const passwordError = document.getElementById('signin-password-error');
+		const stateEl = document.getElementById('signin-state');
 
-			if (username === 'user' && password === '123') {
-				window.location.href = 'index.html';
-			} else {
-				alert('Invalid username or password. Use "user" and "123".');
+		function setText(el, text, className) {
+			el.classList.remove('d-none', 'is-error', 'is-warning');
+			if (className) el.classList.add(className);
+			el.textContent = text;
+		}
+
+		function clearEl(el) {
+			el.classList.add('d-none');
+			el.textContent = '';
+			el.classList.remove('is-error', 'is-warning');
+		}
+
+		function isValidIdentifier(value) {
+			const v = value.trim();
+			if (!v) return false;
+			const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+			const phoneOk = /^\+?91[ -]?\d{10}$/.test(v) || /^\d{10}$/.test(v);
+			return emailOk || phoneOk;
+		}
+
+		function validate() {
+			clearEl(identifierError);
+			clearEl(passwordError);
+			clearEl(stateEl);
+
+			const identifier = identifierInput.value;
+			const password = passwordInput.value;
+			let ok = true;
+
+			if (!identifier.trim()) {
+				setText(identifierError, 'Email or mobile number is required.', 'is-error');
+				ok = false;
+			} else if (!isValidIdentifier(identifier)) {
+				setText(identifierError, 'Enter a valid email address or 10-digit mobile number.', 'is-error');
+				ok = false;
 			}
+
+			if (!password) {
+				setText(passwordError, 'Password is required.', 'is-error');
+				ok = false;
+			}
+
+			submitBtn.disabled = !ok;
+			return ok;
+		}
+
+		['input', 'blur'].forEach((evt) => {
+			identifierInput.addEventListener(evt, validate);
+			passwordInput.addEventListener(evt, validate);
+		});
+
+		function readStateFromUrl() {
+			const params = new URLSearchParams(window.location.search);
+			return (params.get('state') || '').toLowerCase();
+		}
+
+		function showInlineState(state) {
+			clearEl(stateEl);
+			if (state === 'invalid') {
+				setText(stateEl, 'Invalid email or password', 'is-error');
+			}
+			if (state === 'pending') {
+				setText(stateEl, 'Your account is under review. You will be notified once approved.', 'is-warning');
+			}
+			if (state === 'rejected') {
+				setText(stateEl, 'Your account request was not approved. Please contact support.', 'is-error');
+			}
+		}
+
+		showInlineState(readStateFromUrl());
+
+		form.addEventListener('submit', function (e) {
+			e.preventDefault();
+			if (!validate()) return;
+
+			submitBtn.disabled = true;
+			const originalHtml = submitBtn.innerHTML;
+			submitBtn.classList.add('btn-loading');
+			submitBtn.innerHTML = '<span class="btn-spinner" aria-hidden="true"></span><span>Checking...</span>';
+
+			window.setTimeout(() => {
+				showInlineState(readStateFromUrl() || 'invalid');
+				submitBtn.classList.remove('btn-loading');
+				submitBtn.innerHTML = originalHtml;
+				validate();
+			}, 900);
 		});
 
 		document.getElementById('password-toggle').addEventListener('click', function () {
